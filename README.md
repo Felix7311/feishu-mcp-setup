@@ -1,12 +1,12 @@
 # 飞书 MCP 双账号安装与自动续期
 
-[阅读安装手册](./飞书MCP安装与自动续期.md) · [下载原始 Markdown](https://github.com/Felix7311/feishu-mcp-setup/raw/refs/heads/main/%E9%A3%9E%E4%B9%A6MCP%E5%AE%89%E8%A3%85%E4%B8%8E%E8%87%AA%E5%8A%A8%E7%BB%AD%E6%9C%9F.md)
+**[直接下载手册 v1.1（Markdown）](https://github.com/Felix7311/feishu-mcp-setup/releases/download/v1.1/feishu-mcp-setup-v1.1.md)** · [在线阅读](./飞书MCP安装与自动续期.md)
 
 这份手册内含 18 个可校验的安装文件和给 Agent 的提示词。可以同时接入个人飞书和企业飞书，也可以只选一个。两个身份分别授权、加密保存凭证并自动续期，豆包不会接入。
 
 ## 怎么使用
 
-1. 下载完整的 `飞书MCP安装与自动续期.md`。如果浏览器打开了纯文本，请将原文件另存为 Markdown，保留文末的代码和依赖清单。
+1. 点击上方下载链接，无需登录 GitHub。下载的 `feishu-mcp-setup-v1.1.md` 与仓库中的中文手册内容相同，请保留文末的代码和依赖清单。
 2. 把文件交给能使用本机终端、支持本地 stdio MCP 的 Agent，附上下面这段话。
 3. 选择要接入的飞书身份。每个身份需要一个独立的飞书自建应用。本人在本机输入凭证，并在各自的授权页确认账号、所属组织和申请权限。
 
@@ -16,4 +16,6 @@
 
 ## 提交修改
 
-请 Fork 本仓库，向 `main` 提交 Pull Request，由仓库所有者审阅。**请勿在提交、Issue 或 PR 中附带应用密钥、令牌、授权链接、个人配置或真实业务数据。**
+修改本地副本不会改变本仓库的文件。如需贡献改进，请 Fork 本仓库，向 `main` 提交 Pull Request，由仓库所有者审阅并决定是否合并。
+
+**请勿在提交、Issue 或 PR 中附带应用密钥、令牌、授权链接、个人配置或真实业务数据。**
