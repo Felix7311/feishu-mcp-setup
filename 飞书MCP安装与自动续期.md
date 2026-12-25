@@ -1,10 +1,20 @@
-# 飞书 MCP 双账号安装与自动续期手册
+# 飞书 MCP 安装、升级与自动续期手册
 
-**个人号 + 企业号默认都选 · 可单选 · 不接入豆包 · 2026-12-19 · v1.1**
+**v1.2 · Windows 10/11 本机 · 个人版和企业版可单选 · 兼容原版 v1.0 与 v1.1**
 
-把这份 **原始 Markdown 文件** 和下面的提示词一起发给有本机终端权限、支持本地 stdio MCP 的 Agent。安装包内含 18 个可校验的文件，不用另发脚本、账号配置或密钥。只复制页面预览会丢失安装源码。
+企业版现在有 **60 个工具、36 项用户权限**，可处理原生内嵌多维表格、正文整理、普通表格、原件上传与回读、画板、知识库归档和访问权限核对。个人版维持 19 个工具、6 项权限。原始 Markdown 内嵌 26 个带校验的安装文件。请转发文件原件，保留附录，不要只复制预览。
 
-## 复制给 Agent 的提示词
+## 已经安装过的同事
+
+**不用卸载。** 把原始文件交给能使用本地终端和 stdio MCP 的 Agent，附上这句话即可。
+
+> 请把我本机已有的企业飞书 MCP 升级到 v1.2。按第 1、2 节确认 Windows 本机和真实安装路径，先做只读计划。仅更新可识别的官方发行文件，保留个人版、原应用、加密凭证、宿主条目和续期任务。核对新增权限和审批状态，等我确认企业身份授权后再重连并只读验收。已有 v1.2 时不要重装。不要改动飞书业务内容。
+
+**管理员**可以对照[新增 14 项](https://github.com/Felix7311/feishu-mcp-setup/releases/download/v1.2/scopes-enterprise-delta.json)与[企业版完整 36 项](https://github.com/Felix7311/feishu-mcp-setup/releases/download/v1.2/scopes-enterprise.json)核准自建应用的用户身份权限。审批并发布后，同事仍须各自确认一次企业授权。程序升级不会自动获得应用审批或任何文档的访问权。
+
+**首次安装**按下面提示选择身份。只接入企业号时明确指定 `enterprise`。**仅使用现有连接**可直接看第 5、6 节，先核对当前会话实际提供的工具。
+
+## 首次安装时发给 Agent 的提示词
 
 > 请先审阅附件，再帮我安装飞书 MCP。**第一步让我选要接入的账号**，默认选“个人飞书＋企业飞书”，也可以选“仅个人飞书”“仅企业飞书”或“取消”。如果我已经明确选好了，就按我的选择执行。没有回复不要当作同意。不要扫描我的登录账号，不接入豆包，不动未选账号和其他 MCP。
 >
@@ -14,7 +24,7 @@
 
 ## 第一步　选择本次接入范围
 
-**Agent 先展示以下选择，再安装。** 可使用宿主的单选菜单，也可以让本人回复编号。用户已经在请求里选好时，直接使用对应项。单独附上本文件不等于授权安装。
+**新装时由 Agent 先展示以下选择。** 用户已选好则按指定项操作。旧版用户按第 2.1 节更新程序，不重复新建应用、注册账号或安装任务。仅附上文件不构成安装授权。
 
 | 选择 | 要接入的账号 | 安装参数 | 本次处理 |
 |---|---|---|---|
@@ -33,8 +43,8 @@
 |---|---|---|
 | 服务名称 | `feishu` | `feishu_enterprise` |
 | 安装标识 | `personal` | `enterprise` |
-| 用户权限与工具 | 申请 6 项，预期 19 个工具 | 申请 22 项，预期 34 个工具 |
-| 能力重点 | 云文档读写和新建、知识库节点信息、常规搜索 | 云文档、知识库、联合搜索、思维导图、图片和多维表格 |
+| 用户权限与工具 | 申请 6 项，预期 19 个工具 | 申请 36 项，预期 60 个工具 |
+| 能力重点 | 云文档读写和新建、知识库节点信息、常规搜索 | 企业知识库与文档移植、画板、表格、附件、权限核对 |
 | 应用与 OAuth | 个人身份专用应用，单独同意 | 企业身份专用应用，单独同意 |
 | 本机回调 | `http://localhost:3000/callback` | `http://localhost:3001/callback` |
 | 加密授权文件 | `state/personal/grant.sealed` | `state/enterprise/grant.sealed` |
@@ -49,20 +59,20 @@
 2. **在本机输入并授权。** App ID 在本机输入，App Secret 隐藏输入。Agent 可以准备命令，登录程序打开授权页。本人核对组织、账号和权限，完成同意。企业审批由有权人员办理。
 3. **提供各自的只读验收目标。** 每个选中的账号各准备一个自己能看的非敏感文档。最好使用只有该身份可访问的文档。未提供时将在线读取标为未验证，不扩大访问范围。
 
-**工具列表、OAuth 权限和具体文件权限分别验收。** 参考环境里，个人版和企业版的用户授权分别返回 7 项、23 项，都比主动申请多一项 `auth:user.id:read`。工具出现不代表有权修改目标文档、邀请协作者或访问群聊。
+**工具、授权和具体文件权限分别验收。** 所需范围见第 3 节。飞书可能额外返回 `auth:user.id:read`。工具可见不能证明有权修改目标或查看同事的文件。
 
 ---
 
 ## 1　确认所选账号后核对环境
 
-本手册以 Windows 上已运行的个人版和企业版服务为基准。旧版 Linux 说明使用 `@larksuite/cli` 搭配 Skills，保留其中的用户身份、独立存储和回读验收方法。本包用[飞书官方 OpenAPI MCP](https://github.com/larksuite/lark-openapi-mcp) `@larksuiteoapi/lark-mcp@0.5.1` 加本地扩展，提供 Agent 可以直接发现的工具。无需另装那套 CLI 或 Skills，也无需申请个人托管 MCP 地址。
+本包沿用[飞书官方 OpenAPI MCP](https://github.com/larksuite/lark-openapi-mcp) `@larksuiteoapi/lark-mcp@0.5.1`，通过用户身份授权提供本地 stdio 服务。无需额外安装飞书 CLI、浏览器脚本或其他 MCP。
 
-**移植说明。** 本包是可审阅的团队适配版。官方包提供基础工具，附录补上搜索、表格设计、图片和画板保护。为移除原电脑的账号绑定与固定路径，本包使用独立的 Python 授权、存储和调度程序，按用户身份给官方 MCP 提供令牌。不要把现有安装的密文或令牌搬过来。已有旧版时先对照原入口和本机授权，不覆盖不同版本的目录。已用 v1.0 配好一套且只需补装另一套时，可沿用原目录中的 `login` 与 `enable` 单账号命令，仅传缺少的角色，不需要重装已有服务。官方包的内部模块路径有版本依赖，升级前应重新跑验收。
+**本机检查。** 先从宿主确认终端、配置、回调和计划任务都在本人 Windows 10/11 本地电脑。禁止从服务器、SSH、远程桌面、WSL、云端或容器安装和登录。解包器在任何写入前检查系统版本、工作站类型和当前活动控制台，登录与注册也执行检查。无法确认时只整理材料，不更改配置。源码中保留旧平台的底层兼容逻辑，当前发行版仅支持上述 Windows 路径。
 
 | 检查项 | Agent 的执行标准 |
 |---|---|
 | 运行位置 | 默认在同事本人电脑、实际运行 Agent 的用户会话安装。客户端须能启动本地 stdio 服务。只有网页聊天、无终端、只接受公网 HTTP 的宿主无法直接安装本地服务。不要把本地端口暴露到公网。 |
-| 操作系统 | Windows 10/11 为实测平台。附带 macOS 和 Linux 桌面适配脚本，未在这两个系统实机验收，必须逐项自检。远程容器、无图形会话和无系统密钥库的服务器先解决本机回调与安全存储。 |
+| 操作系统 | Windows 10/11 客户端，本机固定磁盘上的用户专用目录。禁止在服务器、网络盘或链接目录中安装。 |
 | 运行时 | Python 3.11 或更高版本、Node.js 24 LTS 的 24.2 或更高补丁版本、pnpm 11。复核环境使用 Python 3.12、Node 24.24、pnpm 11.25。Windows 计划任务需要可用的 PowerShell 7、ScheduledTasks 模块和同一个 Python 目录下的 `pythonw.exe`。 |
 | 网络 | 需要连接受信任的 npm 软件源、`open.feishu.cn` 和 `accounts.feishu.cn`。沿用组织的 HTTPS 和代理策略。不要关闭证书校验、执行策略或安全软件。 |
 | 旧配置 | 只检查与当前服务同名的配置和任务，确认 `CODEX_HOME`、用户目录及工作区是否有覆盖。已存在同名但路径不同的服务时，保留原服务，先说明冲突。不要替换整个配置文件。 |
@@ -74,74 +84,243 @@
 
 **无需手抄附录或从聊天里重建源码。** 直接读取原文件字节。先检查附录中的网络目标、密钥处理、计划任务和配置修改。仅在确认文件来自可信发送者后执行。文件内 SHA-256 可发现传输截断或误改，不能替代发送者身份验证。
 
-将以下第一个 Python 代码块原样保存到临时目录的 `unpack.py`，使用原始 Markdown 的绝对路径作为唯一参数。默认目录为当前用户专用目录。解包器只校验和提取文件，不安装依赖、不读取账号、不改 MCP、不创建任务。遇到同名不同内容会停止。
+将以下第一个 Python 代码块原样保存到独立工作目录的 `unpack.py`。官方 Windows ZIP 已附同一脚本，可直接使用。不要将本手册、脚本或下载文件放入现有 `app` 目录。参数依次为本手册的原始路径、可选的实际程序目录，以及第 2.1 节规定的一种模式。默认只解包到空目录，不能直接覆盖旧版。
 
 ```python
 # FeishuAgentKit | unpack.py | Python 3.11+
-import hashlib,os,re,sys
+import argparse,hashlib,os,re,stat,subprocess,sys,tempfile
 from pathlib import Path
-if len(sys.argv) not in (2,3) or sys.version_info<(3,11):
-    raise SystemExit('python unpack.py <original.md> [new_app_directory]')
-text=Path(sys.argv[1]).read_text(encoding='utf-8-sig')
-rows=re.findall(r'(?ms)^<!-- feishu-src ([a-z0-9.-]+) ([0-9a-f]{64}) -->\n~~~[a-z]+\n(.*?)^~~~\n<!-- /feishu-src -->$',text)
-names=[x[0] for x in rows]
-digest=lambda b:hashlib.sha256(b).hexdigest()
-manifest=''.join(f'{n} {h}\n' for n,h,_ in rows).encode()
-if len(rows)!=18 or len(set(names))!=18 or digest(manifest)!='fb11d7c5e60049d352c143ecaeb4df792094611a8e94bb49b85149e932b27075':
-    raise SystemExit('附件缺失、截断或被改写。请取得原始 .md 文件。')
-if os.name=='nt':root=Path(os.environ['LOCALAPPDATA'])/'FeishuAgentKit'
-elif sys.platform=='darwin':root=Path.home()/'Library'/'Application Support'/'FeishuAgentKit'
-else:root=Path.home()/'.local'/'share'/'feishu-agent-kit'
-app=Path(sys.argv[2]).expanduser() if len(sys.argv)==3 else root/'app'
-if not app.is_absolute() or app.is_symlink() or app.parent.is_symlink():raise SystemExit('请选本机绝对路径')
-for name,h,raw in rows:
-    dest=app/name
-    if Path(name).name!=name or name in ('.','..') or digest(raw.encode())!=h:raise SystemExit('校验失败 '+name)
-    if dest.is_symlink() or (dest.exists() and (not dest.is_file() or dest.read_bytes()!=raw.encode())):
-        raise SystemExit('同名文件冲突，未覆盖 '+name)
-if app.exists() and any(f.name not in names and f.name not in ('node_modules','__pycache__','.venv') for f in app.iterdir()):
-    raise SystemExit('请使用专用目录，不与其他项目混装')
-app.mkdir(parents=True,mode=0o700,exist_ok=True)
-for name,h,raw in rows:
-    file=app/name
-    if not file.exists():
-        with file.open('xb') as f:f.write(raw.encode())
-    if digest(file.read_bytes())!=h:raise SystemExit('写入校验失败')
-print('18 files verified')
-print(app)
+
+def local_desktop():
+    if sys.platform!='win32':return False
+    indicators='SSH_CLIENT SSH_CONNECTION SSH_TTY WSL_INTEROP WSL_DISTRO_NAME REMOTE_CONTAINERS CODESPACES CONTAINER_SANDBOX_MOUNT_POINT'
+    if any(os.getenv(n) for n in indicators.split()) or os.getenv('SESSIONNAME','').upper().startswith('RDP-'):
+        return False
+    import ctypes as C
+    v=sys.getwindowsversion()
+    if v.major!=10 or v.product_type!=1:return False
+    k=C.WinDLL('kernel32',use_last_error=True)
+    k.WTSGetActiveConsoleSessionId.restype=C.c_ulong
+    session=C.c_ulong()
+    return bool(k.ProcessIdToSessionId(os.getpid(),C.byref(session)) and 0<session.value<0xffffffff
+        and session.value==k.WTSGetActiveConsoleSessionId() and not C.windll.user32.GetSystemMetrics(0x1000))
+
+
+VERSION='1.2'
+LEGACY_NAMES=['authkit.py', 'board-guard.cjs', 'board-rebuild.cjs', 'enterprise-image.cjs', 'enterprise-tools.cjs', 'manage.py', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'profiles.json', 'renew-task.ps1', 'schedule.py', 'scopes-enterprise.json', 'scopes-personal.json', 'selftest.py', 'server.cjs', 'test-board-rebuild.cjs', 'vault.py']
+LEGACY_HASHES={'0b3de8fab6a8e44e469c44b76c6b70bd952ba601a7311715956b484bb36b9d12': '1.0', '71d161cfca59c931a4dfd617fcda2e8aa86b58096c32e7f47b7748d51cfbfa4c': '1.1'}
+MANIFEST='779820b825c7865a1eea2632a9deeca7369fefe01eba23a7a992d2b3d41ad1bd'
+
+def require(ok,reason):
+    if not ok:raise ValueError(reason)
+
+def digest(raw):return hashlib.sha256(raw).hexdigest()
+
+def extract(source):
+    text=source.read_text('utf-8-sig')
+    rows=re.findall(r'(?ms)^<!-- feishu-src ([a-z0-9.-]+) ([0-9a-f]{64}) -->\n~~~[a-z]+\n(.*?)^~~~\n<!-- /feishu-src -->$',text)
+    manifest=''.join(f'{n} {h}\n' for n,h,_ in rows).encode()
+    require(len(rows)==len({r[0] for r in rows})==26 and digest(manifest)==MANIFEST,'附件不完整或清单异常，请重新取得可信原件')
+    for name,h,data in rows:
+        require(Path(name).name==name and name not in ('.','..') and digest(data.encode())==h,'文件校验失败 '+name)
+    return {n:t.encode() for n,_,t in rows}
+
+def local_path(p):
+    require(p.is_absolute() and p!=p.parent and '..' not in p.parts and not p.drive.startswith('\\\\'),'请使用本机非根目录的绝对路径')
+    require(os.name!='nt' or (len(p.drive)==2 and ':' not in str(p)[2:]),'安装位置无效')
+    for x in (p,*p.parents):
+        if os.path.lexists(x):
+            st=x.lstat()
+            require(stat.S_ISDIR(st.st_mode) and not x.is_symlink() and not (getattr(st,'st_file_attributes',0)&0x400),'不支持链接、联接点或非目录')
+    if os.name=='nt':
+        import ctypes as C
+        require(C.windll.kernel32.GetDriveTypeW(p.anchor)==3,'安装位置必须在本机固定磁盘')
+
+def read_managed(file):
+    if not os.path.lexists(file):return None
+    st=file.lstat()
+    require(stat.S_ISREG(st.st_mode) and not file.is_symlink() and st.st_nlink==1 and st.st_size<=2**20
+            and not (getattr(st,'st_file_attributes',0)&0x400),'发现非标准文件，已停止 '+file.name)
+    return file.read_bytes()
+
+def inventory(directory,names,*,app=False):
+    local_path(directory)
+    if not directory.exists():return {}
+    ignored={'node_modules','__pycache__','.venv'} if app else set()
+    for x in directory.iterdir():
+        if x.name in ignored:local_path(x)
+        else:require(x.name in names,'目录含非发行文件。保留原状，请先核实自定义安装')
+    return {n:data for n in names if (data:=read_managed(directory/n)) is not None}
+
+def identify(files,new):
+    if not files:return 'empty'
+    if files==new:return VERSION
+    if set(files)==set(LEGACY_NAMES):
+        mark=digest(''.join(n+' '+digest(files[n])+'\n' for n in LEGACY_NAMES).encode())
+        return LEGACY_HASHES.get(mark,'unknown')
+    return 'unknown'
+
+def backup_code(directory,old):
+    if directory.exists():
+        require(inventory(directory,old)==old,'已有回退副本不匹配，未覆盖')
+        return
+    stage=Path(tempfile.mkdtemp(prefix='.feishu-backup-',dir=directory.parent))
+    for name,data in old.items():
+        with (stage/name).open('xb') as f:
+            f.write(data);f.flush();os.fsync(f.fileno())
+    require(inventory(stage,old)==old,'回退副本校验失败')
+    stage.rename(directory)
+    require(inventory(directory,old)==old,'回退副本校验失败')
+
+def replace_one(file,before,after):
+    require(read_managed(file)==before,'文件在操作期间发生变化 '+file.name)
+    if after is None:
+        file.unlink()
+        return
+    fd,temp=tempfile.mkstemp(prefix='.feishu-file-',dir=file.parent.parent)
+    try:
+        with os.fdopen(fd,'wb') as f:
+            f.write(after);f.flush();os.fsync(f.fileno())
+        require(read_managed(file)==before,'文件在操作期间发生变化 '+file.name)
+        if before is None:os.rename(temp,file)
+        else:os.replace(temp,file)
+    finally:Path(temp).unlink(missing_ok=True)
+
+def verify_inventory(app):
+    # The package lock has not changed since 1.0. Do not use credentials or scheduled tasks.
+    probe="import manage;[manage.rpc(manage.config(p),True) for p in ('personal','enterprise')]"
+    env=os.environ.copy()
+    for k in ('APP_ID','APP_SECRET','USER_ACCESS_TOKEN','TENANT_ACCESS_TOKEN','NODE_OPTIONS','NODE_PATH'):env.pop(k,None)
+    run=subprocess.run([sys.executable,'-E','-s','-B','-X','utf8','-c',probe],cwd=app,env=env,
+                       capture_output=True,timeout=215)
+    require(run.returncode==0,'离线 MCP 握手失败，请检查 Node、Python 和原安装目录的 pnpm 锁定依赖')
+
+def switch(app,observed,wanted,names,test=False):
+    # Only touch exact release files. Never traverse dependencies, state, credentials or host config.
+    touched=[]
+    try:
+        order=sorted(names,key=lambda n:(n in ('server.cjs','manage.py'),n))
+        for n in order:
+            if observed.get(n)!=wanted.get(n):
+                replace_one(app/n,observed.get(n),wanted.get(n));touched.append(n)
+        require(inventory(app,names,app=True)==wanted,'安装后校验失败')
+        if test:verify_inventory(app)
+    except BaseException:
+        for n in reversed(touched):replace_one(app/n,wanted.get(n),observed.get(n))
+        require(inventory(app,names,app=True)==observed,'恢复失败，请保留回退副本并检查占用')
+        print('未应用变更，已复核原程序。')
+        raise
+
+def main():
+    require(sys.version_info>=(3,11),'需要 Python 3.11 或更高版本')
+    parser=argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument('manual',type=Path)
+    parser.add_argument('directory',type=Path,nargs='?')
+    mode=parser.add_mutually_exclusive_group()
+    for action in ['plan','upgrade','rollback']:mode.add_argument('--'+action,action='store_true')
+    args=parser.parse_args()
+    require(local_desktop(),'仅允许在本人 Windows 10/11 本机活动桌面操作')
+    new=extract(args.manual)
+    app=(args.directory or Path(os.environ['LOCALAPPDATA'])/'FeishuAgentKit'/'app').expanduser()
+    local_path(app)
+    back=app.with_name(app.name+'.backup-before-v'+VERSION)
+    names=set(new)|set(LEGACY_NAMES)
+    current=inventory(app,names,app=True);version=identify(current,new)
+    print(f'{len(new)} files verified; installed={version}; package={VERSION}')
+    if args.plan:
+        require(version!='unknown','版本未知或存在自定义改动，未写入')
+        print('plan='+('install' if version=='empty' else 'current' if version==VERSION else 'upgrade'))
+        print(app);return
+    if args.rollback:
+        previous=inventory(back,names)
+        prior=identify(previous,new)
+        require(prior in LEGACY_HASHES.values() and current,'没有经验证的旧版副本')
+        require(all(current.get(n) in (new.get(n),previous.get(n)) for n in names),'现场存在非发行改动，拒绝回退')
+        switch(app,current,previous,names)
+        print('rolled_back='+prior)
+    elif version==VERSION:
+        print('already_current')
+    elif args.upgrade:
+        require(version in LEGACY_HASHES.values(),'仅支持原版 v1.0 或 v1.1。请核实旧服务入口和本地修改')
+        for n in ('package.json','pnpm-lock.yaml','pnpm-workspace.yaml'):
+            require(current[n]==new[n],'依赖变化，停止原位升级')
+        require((app/'node_modules'/'@larksuiteoapi'/'lark-mcp'/'package.json').is_file(),'请先用原锁文件修复旧版依赖')
+        local_path(back);backup_code(back,current)
+        print('backup='+str(back),flush=True)
+        switch(app,current,new,names,True)
+        print('upgraded='+version+'->'+VERSION+'; offline_registry=ok; enterprise_consent=check_status')
+    else:
+        require(not current and (not app.exists() or not any(app.iterdir())),'该目录非空。旧版先 --plan，再按需 --upgrade，未覆盖')
+        app.mkdir(parents=True,mode=0o700,exist_ok=True)
+        switch(app,{},new,names)
+        print('extracted='+VERSION)
+    print(app)
+
+if __name__=='__main__':
+    try:main()
+    except ValueError as exc:raise SystemExit(str(exc))
+    except (OSError,subprocess.SubprocessError) as exc:raise SystemExit(type(exc).__name__+' 请核对本机路径、文件占用及备份，再运行 --plan。')
 ```
 
-Windows 示例，路径换成收到的实际文件位置。后续命令均在解包器最后输出的目录运行。共用依赖只装一次。用户若选 0，在解包前结束。下方示例先做离线预检，不调用飞书。已明确选择单账号时把 `--accounts both` 替换成 `--accounts personal` 或 `--accounts enterprise`。
+### 2.1　先判断新装、升级还是复用
+
+在刚才保存 `unpack.py` 的目录打开 PowerShell 7。仅检查本次服务入口，查到原服务时以其 `server.cjs` 所在目录为准。不同名的服务须确认归属。若宿主已有同名服务指向官方 npx、独立脚本、其他定制版或另一账号，避免新建冲突条目，见本节末尾。
 
 ```powershell
-python -I -X utf8 .\unpack.py "C:\本机目录\飞书MCP安装与自动续期.md"
-Set-Location -LiteralPath (Join-Path $env:LOCALAPPDATA 'FeishuAgentKit\app')
+$Manual = (Resolve-Path -LiteralPath '.\feishu-mcp-setup-v1.2.md').Path
+$Kit = Join-Path $env:LOCALAPPDATA 'FeishuAgentKit\app'
+# 使用自定义安装目录时，在此将 $Kit 改为原服务入口所在的绝对路径。
+python -I -X utf8 .\unpack.py $Manual $Kit --plan
+```
+
+逐条核对退出码和结果。失败时停止该步骤，先查原因。只有 `--plan` 通过、安装位置与宿主一致才继续。
+
+| 结果 | 需要做的事 |
+|---|---|
+| `plan=current` | 已是 v1.2。核对授权与当前会话，勿重装。缺某个身份时可只补装该身份。 |
+| `plan=upgrade` | 与原版 v1.0 或 v1.1 的 18 个文件逐一吻合。在宿主中暂停使用旧连接，保存工作，按下方升级。 |
+| `plan=install` | 仅在确认无冲突且已获准新装后进入第 2.2 节。空目录不能证明没有其他安装。 |
+| 非发行文件、目录异常或版本未知 | 保留现状。核对原服务路径与改动，不能跳过散列校验，不能覆盖本机定制版。 |
+
+**升级原版**时在同一终端执行。原版与 v1.2 使用同一份依赖锁。若原安装缺依赖，在确认原版散列后按第 2.2 节的 pnpm 命令修复。
+
+```powershell
+python -I -X utf8 .\unpack.py $Manual $Kit --upgrade
+```
+
+1. 升级器将原版 18 个程序文件复制到同级的 `app.backup-before-v1.2` 并复核。如原目录叫其他名称，则使用原目录名加同样后缀。替换只涉及校验通过的发行文件。保留安装路径、依赖、`state`、本机注册信息和已有续期任务。个人版共用入口程序，个人权限、工具及账号配置不变。
+2. 升级后自动启动两个离线 MCP 进程检查工具清单。校验失败会尝试还原并重新核对原程序。看到 `offline_registry=ok` 才进入下一步。`already_current` 表示重复运行未覆盖。旧连接不会热更新，须在宿主重新连接企业服务。
+3. 进入 `$Kit`，执行 `python -E -s -X utf8 manage.py status enterprise`。`missing` 非空和 `scope_missing` 表示尚缺授权，先按第 3 节处理。管理员核准发布后，在本人可见的本机终端运行 `python -E -s -X utf8 manage.py login enterprise`，核实企业身份后同意。沿用原应用，勿加 `--new-app`。如个人版已安装而企业版从未安装，则按第 4 节只补 `enterprise`。
+4. 完整验收按第 5 节执行。原 22 项权限齐备且凭证有效时，待审期间仍可使用原有授权和后台续期。新工具按实际授权判断。`verify enterprise` 须满足全部 36 项，不能把能启动当作已升级完成。授权范围以实际记录为准。
+
+**需要回退**时先停用本次连接，在下载目录用同一份手册和脚本执行下行，随后重连并核对原版。程序只接受相同目录的已知旧版备份，以及可识别的发行文件。升级意外中断时，确认没有别的更新进程正在运行后也可用此命令恢复。
+
+```powershell
+python -I -X utf8 .\unpack.py $Manual $Kit --rollback
+```
+
+回退只还原程序。已经发布的应用权限、已授权范围、令牌和云端业务改动不会被撤销。不要用旧凭证文件覆盖新授权。自定义安装需先核实旧服务和任务的归属，留存原入口，在独立专用目录预检新版。只有在本人明确同意迁移后，才按原部署的停用方法处理对应旧服务与任务，再切换此身份。不得复制密文、强行替换同名服务或并行启用两项续期。
+
+### 2.2　只在新装时解包
+
+下例以双账号为例。仅使用企业版时把 `both` 换为 `enterprise`。取消则不要解包。
+
+```powershell
+python -I -X utf8 .\unpack.py $Manual $Kit
+Set-Location -LiteralPath $Kit
 pnpm.cmd install --frozen-lockfile --ignore-scripts
 python -E -s -X utf8 .\manage.py setup --accounts both --check-only
 python -E -s -X utf8 .\selftest.py
 ```
 
-`--check-only` 只用虚拟凭证对所选角色执行 MCP 握手、`tools/list`、加密和任务方案预检，不注册服务或任务。双账号应分别看到 `personal` 19 个工具和 `enterprise` 34 个工具，两边均应为 `missing=[]`、`secure_storage=ok`。`selftest.py` 只使用本机回环和临时模拟账号，测试两个身份隔离、实际选择逻辑及单项失败，不读取真实账号。选中企业版时还可在 PowerShell 中运行 `$env:FEISHU_KIT_PY = (Get-Command python.exe).Source`，再执行 `node --test --test-reporter=spec .\test-board-rebuild.cjs`，演练在临时目录进行。依赖安装固定使用锁文件和 `--ignore-scripts`，保留这个选项。本包自行管理密钥，不依赖 keytar 的安装脚本。
+解包应显示 `26 files verified`。`--check-only` 使用模拟凭证做工具枚举、加密往返与调度方案预检，不注册服务或任务。企业版应为 60，个人版应为 19，所选项均应看到 `missing=[]` 和 `secure_storage=ok`。这里的 missing 是缺少的工具，授权差异由 `status` 单独报告。`selftest.py` 用本地回环和临时模拟账号。企业版还可在安装目录执行以下离线测试。
 
-<details>
-<summary>macOS 或 Linux 桌面适配</summary>
-
-```bash
-python3 -I -X utf8 ./unpack.py "/实际目录/飞书MCP安装与自动续期.md"
-# 进入上一条命令输出的目录，然后执行
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install "keyring>=25,<26" "cryptography>=44"
-pnpm install --frozen-lockfile --ignore-scripts
-python -E -s -X utf8 manage.py setup --accounts both --check-only
-python -E -s -X utf8 selftest.py
-# 下面的可选演练仅在选中企业号时运行
-FEISHU_KIT_PY="$(command -v python)" node --test test-board-rebuild.cjs
+```powershell
+$env:FEISHU_KIT_PY = (Get-Command python.exe).Source
+node --test --test-reporter=spec .\test-board-rebuild.cjs .\test-migration.cjs
 ```
 
-后续命令沿用该虚拟环境中的 Python。macOS 要求已解锁的登录钥匙串和图形用户会话，Linux 需要可用的 [Secret Service](https://keyring.readthedocs.io/en/latest/)、DBus 与用户级 systemd。密钥库不可用时停止，不降级成明文。默认安装在 `~/Library/Application Support/FeishuAgentKit/app` 或 `~/.local/share/feishu-agent-kit/app`。只安装到本机可信目录。
-
-</details>
+依赖使用固定锁文件和 `--ignore-scripts`，不要去掉此选项。本包自行管理系统加密，不依赖额外的安装脚本。
 
 ## 3　为选中的身份分别准备应用与用户权限
 
@@ -155,7 +334,7 @@ FEISHU_KIT_PY="$(command -v python)" node --test test-board-rebuild.cjs
 
 ### 3.1　全部请求范围
 
-个人版为第 1–6 项，企业版为第 1–22 项。分组对应基础 6 项、协作 13 项、表格设计 3 项。`auth:user.id:read` 单列在表后。
+个人版只申请第 1–6 项。企业版申请第 1–36 项，前 22 项沿用 v1.1，后 14 项见 `scopes-enterprise-delta.json`。增量文件用于核对和补选。若后台导入会替换现有清单，应先比对完整清单并保留其他获准权限。不要额外申请整套 `bitable:app`、`drive:drive` 或 `wiki:wiki`。
 
 | 序号 | 用户权限 Scope | 用途 | 对应操作或限制 |
 |---:|---|---|---|
@@ -177,12 +356,26 @@ FEISHU_KIT_PY="$(command -v python)" node --test test-board-rebuild.cjs
 | 16 | `base:record:retrieve` | 检索记录 | 配合读取权限进行检索、批量读取 |
 | 17 | `base:record:create` | 新增记录 | 向已有表写入新记录 |
 | 18 | `base:record:update` | 更新记录 | 修改已存在的记录 |
-| 19 | `docs:document.media:upload` | 上传云文档素材 | 上传图片，挂载或插入仍需对应操作 |
+| 19 | `docs:document.media:upload` | 上传云文档素材 | 图片、原件和分片上传，挂载后仍要回读 |
 | 20 | `base:field:create` | 新增字段 | 增加多维表格的列 |
 | 21 | `base:field:update` | 修改字段 | 完整更新字段定义 |
 | 22 | `base:view:write_only` | 写入视图 | 飞书范围含新建、更新、删除视图，本包仅提供新建和修改 |
+| 23 | `base:app:create` | 创建独立多维表格 | 独立应用，与首页内嵌表分开判断 |
+| 24 | `base:table:create` | 创建数据表 | 在已授权的多维表格中建表 |
+| 25 | `docs:document.media:download` | 下载云文档素材 | 图片、附件和多维表格附件回读比对 |
+| 26 | `docx:document` | 创建及编辑新版文档 | 删除冗余子块的接口要求此项，涉及删除风险 |
+| 27 | `wiki:node:move` | 移动知识空间节点 | 归档、调整父级，连同子树移动 |
+| 28 | `wiki:node:update` | 更新知识空间节点 | 修正新版文档等支持的节点标题 |
+| 29 | `docs:permission.member:auth` | 判断当前用户权限 | 核对本人的阅读、编辑等能力 |
+| 30 | `docs:permission.member:retrieve` | 获取云文档协作者 | 只读核对已有协作范围，默认不要求通讯录权限 |
+| 31 | `docs:permission.setting:read` | 获取云文档权限设置 | 核实阅读和下载的限制，不改分享 |
+| 32 | `docs:document.comment:read` | 读取云文档评论 | 整理前盘点评论与回复，保留独有内容 |
+| 33 | `wiki:node:copy` | 创建知识空间节点副本 | 在获准的受控位置保留可回读的节点副本 |
+| 34 | `docx:document.block:convert` | 转换文档内容为块 | 转换 HTML、Markdown 的受支持结构 |
+| 35 | `base:app:read` | 读取多维表格元数据 | 核对应用及版本 |
+| 36 | `drive:file:download` | 下载云空间普通文件 | 适用于普通文件，云文档内素材走第 25 项 |
 
-**额外返回项。** 参考环境两套用户授权记录还包含 `auth:user.id:read`，用于读取当前用户标识。安装包不会强制申请这一项。检查 `status` 时看 `missing` 与实际 `granted`，不以总数判断。若出现历史授权附加项，应让本人核对。此处记录的是两套服务的请求清单和本机用户授权记录，不代表能看到管理员在开放平台给应用配置的所有租户权限。
+**额外返回项。** 飞书可能另行返回 `auth:user.id:read` 等已授范围。只比对本次申请的名称，不按总数推断成功。登录程序从 `profiles.json` 取请求范围，`scopes-enterprise.json` 与 `scopes-personal.json` 分别用于核准各应用。安装器不会替管理员开通、发布或修改用户访问策略。
 
 ## 4　按选择授权、注册和启用自动续期
 
@@ -249,7 +442,7 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 
 | 验收项 | 通过条件 |
 |---|---|
-| 注册与加载 | 选定服务器已启用。`profiles.json` 的 `expected` 与当前会话工具名逐项一致。企业版可见 `board_v1_whiteboardNode_restore`，个人版预期 19 个。 |
+| 注册与加载 | `profiles.json` 的 `expected` 与当前会话实际工具逐项一致。企业版应能调用 `migration_v1_capabilities`，核对版本 1.2 和缺少的范围。 |
 | 用户身份 | 在支持的参数中显式传 `useUAT=true`。`status` 显示 `missing=[]` 且 `refreshable=true`。登录到另一家组织不能据此获得这里的资源。 |
 | 个人版实际读取 | 仅用 `feishu` 读取本人指定的个人文档，核对标题。读取失败不能自动换企业号尝试。 |
 | 企业版实际读取 | 先联合搜索已知文档，逐项核对标题和 URL。知识库先取节点信息，再用实际文档标识读取内容或文档块。不要根据模糊搜索的第一项直接写入。 |
@@ -264,7 +457,7 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 | 身份 | 选择及绑定核对 | 当前会话工具 | 已授范围与缺项 | 只读结果 | 后台任务和下次北京时间 | 实际换发或仅检查 | 待办 |
 |---|---|---|---|---|---|---|---|
 | 个人 `feishu` | 待填 | 目标 19 | 待填 | 待填 | 待填 | 待填 | 待填 |
-| 企业 `feishu_enterprise` | 待填 | 目标 34 | 待填 | 待填 | 待填 | 待填 | 待填 |
+| 企业 `feishu_enterprise` | 待填 | 目标 60 | 待填 | 待填 | 待填 | 待填 | 待填 |
 
 ### 5.2　可以直接对 Agent 说
 
@@ -280,9 +473,9 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 
 ## 6　全部工具和操作边界
 
-工具名按当前版本的实际 `tools/list` 编制。企业版有 25 个原生工具加 9 个本地扩展。个人版保留 19 个原生工具。表中的“两版”只表示两边都能看到工具，个人版只有第 1–6 项主动申请的权限。序号帮助定位可能的授权缺口，具体还要看飞书接口、所在空间、表格高级权限和文件 ACL。
+工具名按安装包的 `tools/list` 编制。企业版有 41 个原生工具和 19 个本地扩展，个人版维持 19 个原生工具。表中“两版”只表示两边都能看到工具。权限序号见第 3 节，实际可用性还取决于具体文档、空间、表格和成员权限。
 
-**读**表示读取或检索。**直接写**表示调用本身可能修改业务数据，未经请求不要调用，也不要凭空给原生工具添加 `dry_run`。**预览**是 8 个扩展写工具，默认 `dry_run=true`，实际执行需明确获准并改为 `false`。命名中带 `create`、`patch`、`update` 不能作为是否支持预览的判断依据。
+**读**表示读取或检索。**直接写**会修改业务数据，不支持本包的预览参数。**预览**工具默认 `dry_run=true`。仅在获准后设为 `false`，并按工具要求回传预览摘要和确认。**本地**仅写入本机加密快照，**转换**会发送源内容到飞书解析，不插入目标文档。
 
 | 工具名 | 注册范围 | 用途 | 行为 | 关联权限序号与注意事项 |
 |---|---|---|---|---|
@@ -302,11 +495,11 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 | `board_v1_whiteboardNode_create` | 企业 | 追加节点 | 预览 | 10，共用本机画板锁 |
 | `board_v1_whiteboardNode_update` | 企业 | 整板更新 | 预览 | 9–11，保留全部 ID 和类型 |
 | `board_v1_whiteboardNode_restore` | 企业 | 从同一画板的加密备份重建 | 预览 | 9–11，允许处理 ID 改变或节点丢失 |
-| `drive_v1_media_uploadAll` | 企业 | 上传图片素材 | 预览 | 19，图片上传与插入是两个动作 |
+| `drive_v1_media_uploadAll` | 企业 | 图片和原件上传，支持大文件分片 | 预览 | 19，关联到块或记录后再回读 |
 | `drive_v1_permissionMember_create` | 两版 | 添加协作者或分享资源 | 直接写 | 清单未覆盖协作者管理，禁止用来测试 |
-| `bitable_v1_app_create` | 两版 | 创建多维表格应用 | 直接写 | 清单未单列创建应用权限 |
+| `bitable_v1_app_create` | 两版 | 新建独立多维表格应用 | 直接写 | 23，仅企业版申请，不能替代内嵌表 |
 | `bitable_v1_appTable_list` | 两版 | 列出数据表 | 读 | 12 |
-| `bitable_v1_appTable_create` | 两版 | 新增数据表 | 直接写 | 清单没有建表权限，新增记录不等于建表 |
+| `bitable_v1_appTable_create` | 两版 | 向已有应用新增数据表 | 直接写 | 24，仅企业版申请 |
 | `bitable_v1_appTableField_list` | 两版 | 列出字段与选项 | 读 | 13 |
 | `bitable_v1_appTableField_create` | 企业 | 新增字段 | 预览 | 20 |
 | `bitable_v1_appTableField_update` | 企业 | 完整更新字段 | 预览 | 13、21，保留现有选项和配置 |
@@ -320,14 +513,61 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 | `bitable_v1_appTableRecord_update` | 两版 | 更新记录 | 直接写 | 18 |
 | `im_v1_chat_list` | 两版 | 列出群聊 | 读 | 清单不含群聊权限 |
 | `im_v1_chatMembers_get` | 两版 | 获取群成员 | 读 | 清单不含群成员权限，也未配置发消息接口 |
+| `docx_v1_document_get` | 企业 | 读文档元信息和版本号 | 读 | 1 |
+| `docx_v1_documentBlock_get` | 企业 | 读取单个块和子块顺序 | 读 | 1 |
+| `docx_v1_documentBlockChildren_get` | 企业 | 分页读取直接子块 | 读 | 1 |
+| `docx_v1_documentBlock_batchUpdate` | 企业 | 批量更新文本、表格行和附件 | 直接写 | 2，同批块 ID 不得重复，最多 200 个 |
+| `docx_v1_documentBlockDescendant_create` | 企业 | 插入嵌套块 | 直接写 | 2，核对层级和只读字段，最多 1000 块 |
+| `docx_v1_document_convert` | 企业 | 把 Markdown 或 HTML 转为候选文档块 | 转换 | 34，发送内容到飞书，不直接改文档 |
+| `wiki_v2_spaceNode_copy` | 企业 | 在已核准位置备份节点 | 直接写 | 33，核实副本内容和实际访问范围 |
+| `wiki_v2_spaceNode_updateTitle` | 企业 | 更新支持的知识库节点标题 | 直接写 | 28，先核对旧标题和对象类型 |
+| `bitable_v1_app_get` | 企业 | 读取多维表格元数据 | 读 | 35 |
+| `bitable_v1_appTableRecord_batchCreate` | 企业 | 分批新增记录 | 直接写 | 17，先按稳定键查重 |
+| `bitable_v1_appTableRecord_batchUpdate` | 企业 | 分批更新记录 | 直接写 | 18，保留无关字段 |
+| `drive_v1_permissionMember_auth` | 企业 | 判断当前用户对目标的权限 | 读 | 29，不代表另一名同事的访问权 |
+| `drive_v1_permissionMember_list` | 企业 | 核对已有协作者范围 | 读 | 30，最少返回字段，勿公开名单 |
+| `drive_v2_permissionPublic_get` | 企业 | 读取文档的权限设置 | 读 | 31，非变更共享 |
+| `drive_v1_fileComment_list` | 企业 | 分页读取文档评论 | 读 | 32，兼顾已解决、未解决评论 |
+| `drive_v1_fileCommentReply_list` | 企业 | 分页读取评论回复 | 读 | 32 |
+| `migration_v1_capabilities` | 企业 | 查询版本、已授权范围差异和移植能力 | 读 | 只核对本机企业授权，不发起业务请求 |
+| `docx_v1_documentBlockChildren_batchDelete` | 企业 | 按版本和块标识移除冗余子块 | 预览 | 1、26，需可恢复备份、明确确认和回读 |
+| `docx_v1_document_snapshot` | 企业 | 创建或分页查看本机加密正文快照 | 本地 | 1，按版本分页，包含块结构及引用 |
+| `docx_v1_documentBitable_ensure` | 企业 | 复用或创建原生内嵌多维表格 | 预览 | 1、2、12，回读真实表标识 |
+| `docx_v1_documentTable_create` | 企业 | 按二维数据创建并核对原生表格 | 预览 | 1、2，保留原代码块 |
+| `docx_v1_documentFile_attach` | 企业 | 在正文新增或接续空文件块，上传、回绑和下载比对 | 预览 | 1、2、19、25，禁止覆盖已绑定原件 |
+| `drive_v1_media_download` | 企业 | 下载素材并计算 SHA-256 | 读 | 25，按需保存到专用本机目录 |
+| `drive_v1_file_download` | 企业 | 下载云空间普通文件并计算 SHA-256 | 读 | 36，不适用于在线文档 |
+| `board_v1_whiteboard_downloadAsImage` | 企业 | 读取飞书生成的画板缩略图 | 读 | 9，可保存图像核对导图布局 |
+| `wiki_v2_spaceNode_move` | 企业 | 移到获准的知识库归档父节点 | 预览 | 5、7、27，校验原位置、目标和下级 |
 
 ### 使用扩展时要保留的保护
 
 - **知识库和搜索。** 先以 `source=all` 联合搜索，再对照标题和链接。`wiki` 链接的 token 用于取知识库节点，`obj_token` 与 `obj_type` 决定下一步调用。搜索无结果不能直接判定未授权。工具只会访问此用户有权查看的资源。
-- **图片和表格。** 图片只接受本机普通文件的绝对路径，支持 PNG、JPEG、GIF、WebP、BMP，最大 20 MiB。预览检查文件，不上传。文档图片一般先准备目标图片块，再以 `docx_image` 上传并用返回值替换目标。完整更新字段前要查回原定义和选项，明确授权后还须 `confirm_full_update=true`。视图只提供创建和修改。没有附带删除接口。
+- **图片和表格。** 图片挂载仍只允许不超过 20 MiB 的本地 PNG、JPEG、GIF、WebP、BMP。文件附件走下文原件流程。完整更新字段前先回读并保留原选项，获准时还须 `confirm_full_update=true`。视图只提供创建和修改。
 - **整板更新。** 读取全部节点，保存 ID 和类型。预览后绑定 `expected_hash`。实际更新还要 `confirm_overwrite=true`。同一系统用户的本机进程按画板互斥，提交前加密备份并解密核对，最后再次读板，提交一次并自动回读。追加只共用锁。其他电脑与浏览器不受本机锁约束，最后读板和提交之间仍有并发风险。
 - **节点重建。** 仅支持本包同一账号、同一画板的有效加密快照。省略 `backup_path` 会列出候选。选路径后再次预览，查看当前节点、恢复节点及当前独有 ID 数量。它会替换整板，可能丢失备份之后的改动。只有本人确认后才允许传回同一路径、`expected_hash`、`confirm_restore=true` 和 `confirm_overwrite=true` 并关闭预览。工具会另存现场并核对父子关系、方向、连线和布局。节点 ID 可能重分配，外部旧引用不保证有效。
 - **结果判断。** `verified` 表示已提交且回读吻合，`already_equivalent` 表示等价而跳过，`not_submitted` 表示未提交。`submission_unconfirmed`、`readback_mismatch`、`readback_failed` 都要人工核对，不要再次写入或自动回滚。没有正式加密快照时不能从历史恢复。备份只含节点和素材引用，不含外部图片原件、评论或历史版本。
+
+### 6.1　只用企业 MCP 完成模块移植
+
+此节适用于已明确授权的实际移植。安装验收只读，不能执行写入示例。所有飞书业务读写均通过 `feishu_enterprise`。不得从本机取出令牌自行调用 HTTP、操作桌面或更改共享范围。首次安装和补授权仍由本人确认，管理员按组织流程审批。
+
+1. **核准范围。** 调用 `migration_v1_capabilities`，对照当前会话工具、所需范围和上一轮记录。知识库链接先用 `wiki_v2_space_getNode`，用 `obj_token` 读取真实文档，用节点标识处理目录。`drive_v1_permissionMember_auth` 的 `path.token` 要和 `params.type` 相符，`action` 可分别查 view、edit、copy。该结果只属于当前身份。用现有协作者列表、权限设置和已获准的阅读者证据核对实际可见性，不自动分享。
+2. **保留现状。** 分页读所有分支、正文块、评论与回复、画板、字段、记录和视图。`docx_v1_document_snapshot` 仅传 `path.document_id` 时，在本机按文档版本保存加密快照并返回 `backup_id`。再次指定同一篇文档和 `backup_id`，按 `offset` 与 `count` 分页读取原始块。快照上限 64 MiB，只含块和引用。另存真实附件，核对画板、应用数据和评论。必要时在获准的归档位置用 `wiki_v2_spaceNode_copy` 做副本，并回读检查是否可恢复。任何复制都须核对目标权限。
+3. **先复用首页表。** 扫描全文所有父块的 `bitable` 与 `reference_base`。`docx_v1_documentBitable_ensure` 只检查指定父块的直接子块。传 `path={document_id,block_id}` 和目标 `index`，已有原生表时直接复用，多张时传 `existing_block_id` 选择。只在全页没有可复用目标且位置明确时获准新建。预览后带 `expected_hash` 提交，工具创建 18 号块并拆分 `bitable.token` 核实 `app_token` 与 `table_id`。若返回 `base_not_readable_yet`，稍后重读同一块。独立应用和新表分别使用第 23、24 项权限，不能用外链、普通表或独立应用代替内嵌表。
+4. **按稳定键补差。** 先核对已有记录、字段类型和视图筛选条件，用一条真实记录验证附件、正文链接与分类。其余记录分批创建或更新。按视图查询实际记录并翻页，核对顺序和遗漏。已有有效内容不重复创建，批量写结果不明时先回读。受管控的画板工具仍按本节前文使用。
+5. **转原生正文和普通表格。** 保留可执行代码。`docx_v1_document_convert` 仅将获准的 HTML 或 Markdown 送飞书解析，按 `first_level_block_ids` 和 `blocks` 整理层级、去掉只读属性再用 `docx_v1_documentBlockDescendant_create`。普通表可直接用 `docx_v1_documentTable_create`，接受矩形的 `data.rows`，单元格为字符串或含 `text`、`link` 的对象。每张表构造 1 个表格块、每格 1 个单元格和 1 个文字块，单次最多 499 格，并受飞书自身行列限制。长表沿用一张表，按需加行，回读单元格内文本块后用 `docx_v1_documentBlock_batchUpdate` 分批更新。同批不超过 200 个不同块。工具回读逐格核对，仍需核查源表内容。原代码块保留至确认可以清理。
+6. **挂载原件。** 推荐 `docx_v1_documentFile_attach`。`mode=insert` 时传父块、插入位置和文件绝对路径。先预览核对摘要，正式提交使用同一组参数并加 `dry_run=false` 和 `expected_hash`。工具创建文件块，取返回的 33 号视图块中的 23 号文件块，按 `docx_file` 上传、`replace_file` 绑定、读回块，再下载核对 SHA-256。已有空块改用 `mode=bind_empty` 并用实际文件块作 `block_id`，不传 `index`。中断先核对 `progress`、真实块和素材标识。已上传且可读的同一素材可附 `uploaded_file_token` 接续，不得随意覆盖已有绑定。继续处理其他位置前先核实插入顺序。
+7. **素材与多维表格附件。** `drive_v1_media_uploadAll` 对非图片附件使用 `docx_file` 或 `bitable_file`，先核对预览再传 `expected_hash`。文档使用内层文件块为 `parent_node`，用实际 `document_id` 作 `extra.drive_route_token`。多维表格使用 `app_token` 作 `parent_node`。`uploaded_not_bound` 只完成上传，须用 `data.file_token` 回绑正文或记录附件字段，再回读实际对象。启用高级权限的表格在 `drive_v1_media_download` 的 `bitable` 中传 `table_id`、`field_id` 与 `record_id`。图片仍可用原图片流程。超过 20 MiB 的文件按服务端方案顺序分片，若只完成了部分分片，先检查完成状态，不要把中间结果当作文件标识。
+8. **核查阅读证据。** `drive_v1_media_download` 核对文档内的素材，`drive_v1_file_download` 核对云空间普通文件，`board_v1_whiteboard_downloadAsImage` 获取飞书画板缩略图。传 `expected_sha256` 时逐字节计算摘要后比较。默认不落盘，`save_local=true` 保存至本人 `state/enterprise/Downloads` 下的随机 `.download` 文件。仅核验可信内容，不执行下载物。`include_image=true` 可直接回传不超过 4 MiB 的 PNG、JPEG、GIF 或 WebP。回读、画板缩略图和下载成功都不能代替客户端实显、动画播放或另一位同事的访问证据。若验收要求这些证据且当前 MCP 无法提供，保留待验，不能用本地模拟图冒充。
+9. **清理和归档。** 全部独有内容、素材、协作修改、评论与链接有去处，且有可恢复备份并获准后，再按版本处理旧块。`docx_v1_documentBlockChildren_batchDelete` 用父块和左闭右开区间预览。逐个核实 `block_ids` 后，以原参数加 `expected_hash`、`expected_block_ids`、`backup_verified=true`、`confirm_delete=true` 和 `dry_run=false` 提交。工具自动另存快照，二次复核目标与版本，删除后回读。删除普通表的行列另走表格编辑。禁止用整页删除来排版。
+10. **旧页或旧表**可通过 `wiki_v2_spaceNode_move` 移到获准的知识库归档父页。传 `path.space_id`、`path.node_token`、`data.target_space_id` 和 `data.target_parent_token`。先看完整子树和权限继承，只有确实核实预览列出的确认项后才提交。含子树或跨空间时分别需 `confirm_subtree`、`confirm_cross_space`。接口不提供移到个人文档库或硬删除。移动后核对新旧父级、子树、读者与所有入口。若无合适且已获准的归档区，保留原件并记录受阻原因。
+
+**失败后接续。** `preview` 不等于已完成。出现版本变化、分页不完整、`submission_unconfirmed` 或 `readback_mismatch` 时保留进度，按真实结果修复差异。不要重复提交结果不明的写操作。限流时降低频率，单篇文档合计不超过每秒 3 次编辑。完成后做全量只读复验，再重算差异，确认没有待新增、改写、移动或绑定的对象。
+
+**适用文件。** 文件附件支持 HTML、PDF、Office 文档、CSV、常见压缩包、音视频、图片及部分数据和三维文件。完整扩展名见 `migration-media.cjs` 的 `formats`。仅使用用户指定的本机普通文件。目录、网络路径、隐藏目录、链接和不支持格式会被拦截。多文件 HTML 可把完整相对目录打包成 ZIP 并另配预览，原件下载不保证飞书能在线运行。
+
+**接口依据**可查阅[创建文档块](https://open.feishu.cn/document/server-docs/docs/docs/docx-v1/document-block/create)、[删除子块](https://open.feishu.cn/document/server-docs/docs/docs/docx-v1/document-block/batch_delete)、[原生表格与文件块示例](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/faq)、[创建多维表格](https://open.feishu.cn/document/server-docs/docs/bitable-v1/app/create)、[创建数据表](https://open.feishu.cn/document/server-docs/docs/bitable-v1/app-table/create)、[上传与下载素材](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/media/introduction)、[移动知识空间节点](https://open.feishu.cn/document/server-docs/docs/wiki-v2/space-node/move)和[判断当前用户权限](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/permission-member/auth)。
 
 ## 7　自动续期如何工作
 
@@ -337,15 +577,13 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 |---|---|
 | Windows | 以当前登录用户的普通权限运行，使用 `pythonw.exe`。计划任务名为 `FeishuAgentKit-账号类型-当前用户SID`。按 +08:00 的日历触发，每 3 天一次，登录后延迟 30 秒补查。启用错过后补跑、联网执行和失败重试，不唤醒关机电脑。 |
 | 关机或未登录 | **下次开机并登录相同系统账号、网络可用后**补跑。关机期间无法执行，也没有为未登录用户保存 Windows 密码。跨过多个周期只处理最近一个周期，同周期成功后会跳过。 |
-| macOS | 用户级 LaunchAgent 在登录时和每 15 分钟唤起轻量检查，脚本按北京时间判断是否到期。要求钥匙串可用。 |
-| Linux 桌面 | systemd 用户 timer 在启动后及每天北京时间 03:00 检查到期周期，配合 Persistent 补跑。依赖用户会话和 Secret Service。 |
 | 续期失败 | 读取 `status` 和 `task-status`。恢复网络后仅针对异常身份执行 `python -E -s -X utf8 manage.py renew personal` 或 `python -E -s -X utf8 manage.py renew enterprise`。任务不会弹出新的同意页。权限被撤销、密钥变更或刷新令牌失效时需要本人处理。 |
 
 [飞书刷新令牌说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/refresh-user-access-token-v3)要求在换发成功后使用新返回的刷新令牌。每次续期在对应账号的锁内只提交一次，将新凭证原子保存并回读，随后检查权限。有效期取实际响应，飞书仍可能要求周期性重新授权。授权被撤销、长期关机超过刷新令牌有效期、租户策略改变或达到平台重授权期限时，后台任务不能代替本人同意。不要同时为同一套凭据另设 Codex 自动化。
 
-**存储与维护。** Windows 使用当前用户的 [DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata)，其他平台用指定的系统密钥库保存本机加密密钥。安装目录 `app` 旁的 `state/enterprise` 或 `state/personal` 分开保存 `grant.sealed`、`renewal-status.json`、调度起点及加密的旧配置备份。企业版正式画板备份在 `Boards/backups` 下，按画板 ID 的摘要分目录，不自动删除。`state/app-bindings` 用应用标识的摘要记录它归属的角色，避免同一应用绑定到两边。此索引不含 App Secret 或令牌。个人和企业的授权文件分别用各自的加密上下文保护。不要互换文件。禁止分享整个安装目录、备份、密钥库文件或令牌，分发只用原始 Markdown。不要在共享盘安装，确保仅本人系统账号有权修改代码和状态。文件加密不能防止同一系统用户权限下的恶意程序读取。
+**存储与维护。** Windows 使用当前用户的 [DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata)。`%LOCALAPPDATA%\FeishuAgentKit` 下的 `state/enterprise` 或 `state/personal` 分开保存 `grant.sealed`、`renewal-status.json`、调度起点及加密的旧配置备份。企业版正式画板备份在 `Boards/backups` 下，按画板 ID 的摘要分目录，不自动删除。`state/app-bindings` 用应用标识的摘要记录它归属的角色，避免同一应用绑定到两边。此索引不含 App Secret 或令牌。个人和企业的授权文件分别用各自的加密上下文保护。不要互换文件。禁止分享整个安装目录、备份、密钥库文件或令牌，分发只用正式发布文件。不要在共享盘安装，确保仅本人系统账号有权修改代码和状态。文件加密不能防止同一系统用户权限下的恶意程序读取。
 
-后台任务依据 [Windows 错过后运行](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasksettings-startwhenavailable)、[时间边界](https://learn.microsoft.com/en-us/windows/win32/taskschd/trigger-startboundary)、[macOS LaunchAgent](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html) 和 [systemd.timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html) 实现。安装目录不要随意移动。更换 Python 或 Node 路径前先在原路径解除任务和服务，换好路径后重新核验注册。
+后台任务依据 [Windows 错过后运行](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasksettings-startwhenavailable)和[时间边界](https://learn.microsoft.com/en-us/windows/win32/taskschd/trigger-startboundary)实现。维护时保留原程序、Python 与 Node 的路径。更换路径前核实对应服务和任务。
 
 ## 8　遇到问题时
 
@@ -361,7 +599,7 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 | `20027` 或“当前应用权限不足” | 核对报错列出的每一项是否在用户身份权限中开通，当前版本是否已发布，管理员是否已批，账号是否在范围内。仅刷新页面或增加租户身份权限通常不能补齐用户授权。 |
 | `callback_unavailable` / 页面过期 | 检查回调、端口、同一台电脑的浏览器和本机监听进程。仅关闭本人此前启动且确认已失效的授权进程，重新运行 `login`。不要杀死未知进程。 |
 | `20026` / `20037` / `authorization_required` | 刷新令牌失效或过期。重新运行 `login`，再运行 `status` 与 `renew`。不要复用旧码。 |
-| `scope_missing` / `99991672` | 区分应用审批、用户授权和目标资源本身。优先按缺项补申请，保留已有授权，发布后重新登录。确需清单外的新功能时另行审批、更新清单并重新验收。 |
+| `scope_upgrade_required`、`scope_missing`、`99991672` 或 `99991679` | 用 `status enterprise` 和 `migration_v1_capabilities` 核对新增范围。区分应用权限、版本发布、本人授权与目标访问权。记录失败工具、操作、脱敏业务码和请求追踪号。待审时保留原凭证。 |
 | 文档搜不到、列表为空 | 核对账号和组织，确认本人能打开，再改用联合搜索、短关键词或链接直读，检查分页。旧搜索可能缺失知识库结果。 |
 | 工具数偏少 | 先对照 `profiles.json` 和 `verify`，再看宿主工具过滤、会话缓存、项目配置覆盖及[工具数量限制](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/use_cases)。仅重新运行官方 npx 不会产生团队扩展。 |
 | `vault_unavailable`、计划任务失败 | 使用原系统账号，确认系统密钥库已解锁、文件权限、网络、脚本路径和任务权限。不要改用 SYSTEM、把密钥写入任务命令行，或把密文从别人的电脑复制过来。 |
@@ -371,20 +609,20 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 
 ## 9　交付前验证范围
 
-参考环境已核对个人版与企业版的实际工具清单、用户授权记录和两项 Windows 续期任务。移植包在 Windows 独立目录完成固定依赖安装、两套服务的离线工具枚举、系统加密往返、模拟回调与令牌轮换、漏跑补查、配置合并及冲突保护、画板恢复与失败拦截测试。v1.1 还验证了双选默认值、单选、取消、无效选项、同一应用重复绑定拦截、不同角色不能交叉解密、单方续期不改另一份凭证，以及一项失败不阻止另一项继续。没有借用原用户的账号为收件人授权，没有对真实云文档执行测试写入，收件人的线上权限、真实轮换和任务实际运行仍须在其设备验收。
+本版在 Windows 隔离目录验证单文件解包、锁定依赖、实际 stdio 握手与清单、DPAPI 加密与回读、模拟回调和令牌轮换、旧授权兼容、配置合并、v1.0 与 v1.1 升级和回退。画板与移植测试使用 MCP 客户端和模拟飞书响应，覆盖拒绝、断线、错值、并发变化、附件、分片和节点归档。未向企业知识库写入测试数据。各同事的真实授权、审批、访问、写入和调度仍需在本人环境核实。
 
 ---
 
 ## 附录　可提取的安装源码
 
-以下内容供本地程序按文件边界提取。`profiles.json` 是工具验收基线，两份 `scopes-*.json` 用于开发者后台。`pnpm-lock.yaml` 固定依赖，`manage.py` 为统一操作入口。可以展开审阅，不要在 Markdown 编辑器中重新格式化或删掉注释。源码不含原用户的应用凭证、登录信息、真实文档链接或画板数据。
+以下内容供本地程序按文件边界提取。`profiles.json` 是工具与授权基线，`scopes-*.json` 是后台核对清单。`pnpm-lock.yaml` 固定依赖，`manage.py` 为操作入口。请保留注释、换行和文件边界。
 
 <details>
-<summary>展开 18 个文件的完整内容</summary>
+<summary>展开 26 个文件的完整内容</summary>
 
 ### profiles.json
 
-<!-- feishu-src profiles.json bb20204ee8b81973def1f51673e3f1f71a903b38a8f08667ce1334ae6790230a -->
+<!-- feishu-src profiles.json 3f84deb3385ba7f2c8aa9c533b87079af8e4e4a11e5600d0a3a8c581f8b51ac5 -->
 ~~~json
 {
   "enterprise": {
@@ -411,7 +649,21 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
       "docs:document.media:upload",
       "base:field:create",
       "base:field:update",
-      "base:view:write_only"
+      "base:view:write_only",
+      "base:app:create",
+      "base:table:create",
+      "docs:document.media:download",
+      "docx:document",
+      "wiki:node:move",
+      "wiki:node:update",
+      "docs:permission.member:auth",
+      "docs:permission.member:retrieve",
+      "docs:permission.setting:read",
+      "docs:document.comment:read",
+      "wiki:node:copy",
+      "docx:document.block:convert",
+      "base:app:read",
+      "drive:file:download"
     ],
     "port": 3001,
     "enable": [
@@ -425,13 +677,31 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
       "board.v1.whiteboardNode.list",
       "bitable.v1.appTableView.list",
       "bitable.v1.appTableView.get",
-      "bitable.v1.appTableRecord.batchGet"
+      "bitable.v1.appTableRecord.batchGet",
+      "docx.v1.document.get",
+      "docx.v1.documentBlock.get",
+      "docx.v1.documentBlockChildren.get",
+      "docx.v1.documentBlock.batchUpdate",
+      "docx.v1.documentBlockDescendant.create",
+      "docx.v1.document.convert",
+      "wiki.v2.spaceNode.copy",
+      "wiki.v2.spaceNode.updateTitle",
+      "bitable.v1.app.get",
+      "bitable.v1.appTableRecord.batchCreate",
+      "bitable.v1.appTableRecord.batchUpdate",
+      "drive.v1.permissionMember.auth",
+      "drive.v1.permissionMember.list",
+      "drive.v2.permissionPublic.get",
+      "drive.v1.fileComment.list",
+      "drive.v1.fileCommentReply.list"
     ],
     "expected": [
       "bitable_v1_appTableField_create",
       "bitable_v1_appTableField_list",
       "bitable_v1_appTableField_update",
+      "bitable_v1_appTableRecord_batchCreate",
       "bitable_v1_appTableRecord_batchGet",
+      "bitable_v1_appTableRecord_batchUpdate",
       "bitable_v1_appTableRecord_create",
       "bitable_v1_appTableRecord_search",
       "bitable_v1_appTableRecord_update",
@@ -442,27 +712,76 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
       "bitable_v1_appTable_create",
       "bitable_v1_appTable_list",
       "bitable_v1_app_create",
+      "bitable_v1_app_get",
       "board_v1_whiteboardNode_create",
       "board_v1_whiteboardNode_list",
       "board_v1_whiteboardNode_restore",
       "board_v1_whiteboardNode_update",
+      "board_v1_whiteboard_downloadAsImage",
       "docx_builtin_import",
       "docx_builtin_search",
+      "docx_v1_documentBitable_ensure",
+      "docx_v1_documentBlockChildren_batchDelete",
       "docx_v1_documentBlockChildren_create",
+      "docx_v1_documentBlockChildren_get",
+      "docx_v1_documentBlockDescendant_create",
+      "docx_v1_documentBlock_batchUpdate",
+      "docx_v1_documentBlock_get",
       "docx_v1_documentBlock_list",
       "docx_v1_documentBlock_patch",
+      "docx_v1_documentFile_attach",
+      "docx_v1_documentTable_create",
+      "docx_v1_document_convert",
       "docx_v1_document_create",
+      "docx_v1_document_get",
       "docx_v1_document_rawContent",
+      "docx_v1_document_snapshot",
+      "drive_v1_fileCommentReply_list",
+      "drive_v1_fileComment_list",
+      "drive_v1_file_download",
+      "drive_v1_media_download",
       "drive_v1_media_uploadAll",
+      "drive_v1_permissionMember_auth",
       "drive_v1_permissionMember_create",
+      "drive_v1_permissionMember_list",
+      "drive_v2_permissionPublic_get",
       "im_v1_chatMembers_get",
       "im_v1_chat_list",
+      "migration_v1_capabilities",
       "search_v2_docWiki_search",
       "wiki_v1_node_search",
+      "wiki_v2_spaceNode_copy",
       "wiki_v2_spaceNode_create",
       "wiki_v2_spaceNode_list",
+      "wiki_v2_spaceNode_move",
+      "wiki_v2_spaceNode_updateTitle",
       "wiki_v2_space_getNode"
-    ]
+    ],
+    "baseline_scopes": [
+      "docx:document:readonly",
+      "docx:document:write_only",
+      "docx:document:create",
+      "offline_access",
+      "wiki:node:read",
+      "search:docs:read",
+      "wiki:node:retrieve",
+      "wiki:node:create",
+      "board:whiteboard:node:read",
+      "board:whiteboard:node:create",
+      "board:whiteboard:node:update",
+      "base:table:read",
+      "base:field:read",
+      "base:view:read",
+      "base:record:read",
+      "base:record:retrieve",
+      "base:record:create",
+      "base:record:update",
+      "docs:document.media:upload",
+      "base:field:create",
+      "base:field:update",
+      "base:view:write_only"
+    ],
+    "version": "1.2"
   },
   "personal": {
     "name": "feishu",
@@ -510,7 +829,7 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
 
 ### scopes-enterprise.json
 
-<!-- feishu-src scopes-enterprise.json f00dd045b80bc4bf6c102d8192ebb92f41da2adeaf44c543a2a1d45552dd6867 -->
+<!-- feishu-src scopes-enterprise.json 7963267af9721f1ae283313acf76b20a239e93d3e76e01d0322ce1c12a61d928 -->
 ~~~json
 {
   "scopes": {
@@ -536,7 +855,48 @@ python -E -s -X utf8 manage.py search enterprise "替换成企业号已知可读
       "docs:document.media:upload",
       "base:field:create",
       "base:field:update",
-      "base:view:write_only"
+      "base:view:write_only",
+      "base:app:create",
+      "base:table:create",
+      "docs:document.media:download",
+      "docx:document",
+      "wiki:node:move",
+      "wiki:node:update",
+      "docs:permission.member:auth",
+      "docs:permission.member:retrieve",
+      "docs:permission.setting:read",
+      "docs:document.comment:read",
+      "wiki:node:copy",
+      "docx:document.block:convert",
+      "base:app:read",
+      "drive:file:download"
+    ]
+  }
+}
+~~~
+<!-- /feishu-src -->
+
+### scopes-enterprise-delta.json
+
+<!-- feishu-src scopes-enterprise-delta.json b48eaa6f1f6c7ef715c9db1599858e2f06e999be2c94b08afac19c67f300660f -->
+~~~json
+{
+  "scopes": {
+    "user": [
+      "base:app:create",
+      "base:table:create",
+      "docs:document.media:download",
+      "docx:document",
+      "wiki:node:move",
+      "wiki:node:update",
+      "docs:permission.member:auth",
+      "docs:permission.member:retrieve",
+      "docs:permission.setting:read",
+      "docs:document.comment:read",
+      "wiki:node:copy",
+      "docx:document.block:convert",
+      "base:app:read",
+      "drive:file:download"
     ]
   }
 }
@@ -588,13 +948,14 @@ allowBuilds:
 
 ### manage.py
 
-<!-- feishu-src manage.py 6cadb8d2492afcbec128bf324896224bc84fda00b01c398675eb10a229c9e407 -->
+<!-- feishu-src manage.py 8ccf6a202321394f5f14093ed2bdf51356337c91d3af0e6930410680b50d41f2 -->
 ~~~python
 """Run with Python 3.11+. Status and checks never print OAuth secrets."""
 import os,sys,json,pathlib,shutil,subprocess as sp,time,tomllib,datetime as dt,secrets
 from authkit import HERE,PROFILES,load,login,active,Stop,demand,validate,folder,describe,atomic,mutex,stamp
 from schedule import task,tick
 from vault import base,protect
+from desktop import local_desktop
 Path=pathlib.Path
 def emit(value):
     if sys.stdout is not None:print(json.dumps(value,ensure_ascii=False,indent=2),flush=True)
@@ -632,7 +993,11 @@ def rpc(server,inventory=False,query=None):
     if p=='enterprise':
         restore=next(x for x in tools if x['name']=='board_v1_whiteboardNode_restore')
         demand(restore['inputSchema']['properties']['dry_run'].get('default') is True,'restore_preview_disabled')
-    report=dict(profile=p,mode='offline' if inventory else 'live_registry',tools=len(names),missing=diff)
+        for key in ['docx_v1_documentBlockChildren_batchDelete','wiki_v2_spaceNode_move',
+                    'docx_v1_documentBitable_ensure','docx_v1_documentTable_create','docx_v1_documentFile_attach','drive_v1_media_uploadAll']:
+            spec=next(x for x in tools if x['name']==key)
+            demand(spec['inputSchema']['properties']['dry_run'].get('default') is True,'preview_disabled '+key)
+    report=dict(profile=p,kit='1.2',mode='offline' if inventory else 'live_registry',tools=len(names),missing=diff)
     if query is not None:
         reply=messages.get(4)
         demand(reply and not reply.get('isError'),'search_failed')
@@ -722,7 +1087,7 @@ def collision_check(p):
 
 def setup(args):
     import argparse
-    from authkit import app_binding
+    from authkit import app_binding,missing
     parser=argparse.ArgumentParser(prog='manage.py setup',allow_abbrev=False)
     parser.add_argument('--accounts',choices=tuple(CHOICES))
     parser.add_argument('--client',choices=('codex','stdio'),default='codex')
@@ -738,6 +1103,7 @@ def setup(args):
          storage='state/'+p,task_profile=p) for p in selected]
     emit(dict(status='plan',client=opts.client,selected=plan))
     if opts.plan:return 0
+    if not opts.check_only:demand(local_desktop(),'local_windows_desktop_required')
     outcomes={}
     for p in selected:
         stage='check'
@@ -753,6 +1119,10 @@ def setup(args):
             if existing.exists():
                 r=load(p)
                 app_binding(p,r['app_id'],True)
+                if missing(p,r):
+                    emit(dict(status='admin_and_user_consent_required',missing=missing(p,r),
+                              next='核准并发布新增用户权限，然后 login '+p+'，核对后重新运行同一命令'))
+                    raise Stop('scope_upgrade_required')
                 print('复用本机此角色已有授权。如需换绑，请使用该角色的 login --new-app。',flush=True)
             else:main('login',p,[])
             stage='verify_tools'
@@ -773,13 +1143,15 @@ def setup(args):
 
 def main(action,p,args):
     demand(p in PROFILES,'bad_profile')
+    if action in ('login','register','enable','schedule','unschedule','unregister'):
+        demand(local_desktop(),'local_windows_desktop_required')
     if action=='pipe':
         demand(not sys.stdin.isatty() and not sys.stdout.isatty(),'internal_only')
         what=sys.stdin.read(12)
         if what=='user':
             r,_=active(p);emit(dict(ok=True,token=r['access'],scopes=r['scopes']))
         elif what in ('init','grant'):
-            r=load(p);validate(p,r)
+            r=load(p);validate(p,r,compatible=True)
             if what=='init':emit(dict(ok=True,appId=r['app_id'],appSecret=r['app_secret'],folder=str(folder(p))))
             else:emit(dict(ok=True,scopes=r['scopes']))
         else:raise Stop('internal_only')
@@ -808,7 +1180,8 @@ def main(action,p,args):
     elif action=='tick':return tick(p)
     elif action=='show-config':register(p,True)
     elif action in ('register','enable','verify','schedule','search'):
-        active(p)
+        grant,_=active(p)
+        if action in ('verify','register','enable'):validate(p,grant)
         if action=='search':demand(len(args)==1,'provide_search_title')
         emit(rpc(config(p),False,args[0] if action=='search' else None))
         if action in ('register','enable'):register(p)
@@ -835,7 +1208,7 @@ if __name__=='__main__':
 
 ### authkit.py
 
-<!-- feishu-src authkit.py f5b4a0213be0f353cc072b52cfa318d78e3717f86d49900fa26867e6a6bc155d -->
+<!-- feishu-src authkit.py dfee6ac63117cddb5fd9eb17bc238089da5574fa661948a6dbbd3308f26000d8 -->
 ~~~python
 """Interactive only for enrollment. Scheduled and MCP callers never open a browser."""
 import os,sys,base64,hashlib,secrets,json,urllib.parse as U,urllib.request as Q,urllib.error as E,time
@@ -918,12 +1291,14 @@ def make_record(p,app,secret,t):
                 scopes=granted)
 def missing(p,r):
     return sorted(set(PROFILES[p]['scopes'])-set(r['scopes']))
-def validate(p,r):
-    lost=missing(p,r)
+def validate(p,r,*,compatible=False):
+    # Continue refreshing existing grants while new enterprise scopes await approval.
+    required=PROFILES[p].get('baseline_scopes',PROFILES[p]['scopes']) if compatible else PROFILES[p]['scopes']
+    lost=sorted(set(required)-set(r['scopes']))
     demand(not lost,'scope_missing '+','.join(lost))
     demand(r.get('refresh'),'offline_authorization_required')
 def describe(p,r,status):
-    return dict(profile=p,status=status,granted=r['scopes'],missing=missing(p,r),refreshable=bool(r.get('refresh')),
+    return dict(profile=p,kit='1.2',status=status,granted=r['scopes'],missing=missing(p,r),refreshable=bool(r.get('refresh')),
         access_valid_until=stamp(r['expires']),refresh_valid_until=stamp(r.get('refresh_expires')))
 
 def app_binding(p,app,claim=False):
@@ -938,7 +1313,7 @@ def app_binding(p,app,claim=False):
     if marker.exists():demand(marker.read_bytes()==p.encode('ascii'),'use_separate_apps')
 def active(p,force=False):
     with mutex(p):
-        r=load(p);validate(p,r)
+        r=load(p);validate(p,r,compatible=True)
         now=time.time()
         if r.get('refresh_expires') and r['refresh_expires']<=now:raise Stop('authorization_required')
         # Two concurrent force checks must not rotate the same token twice.
@@ -951,7 +1326,7 @@ def active(p,force=False):
         save(p,new)
         actual=load(p)
         demand(new==actual,'storage_mismatch')
-        validate(p,actual)
+        validate(p,actual,compatible=True)
         demand(actual['expires']>time.time(),'authorization_required')
         return actual,'renewed'
 
@@ -1034,7 +1409,7 @@ def login(p,change=False):
 
 ### vault.py
 
-<!-- feishu-src vault.py 5e2dc89a59b79d352982c4ff87f7b1c1714527a52badcba647c5d5e27d288ea4 -->
+<!-- feishu-src vault.py 748668a27b7eec629df8914f4c5239eec69e23409d4828a892cdcade8993fa22 -->
 ~~~python
 """Local sealed storage. No network access. No human-facing plaintext exports."""
 import sys,os,tempfile,json,hashlib,secrets,base64
@@ -1124,8 +1499,35 @@ def board(action,file):
         print(json.dumps(dict(format=obj['format'],node_count=obj['node_count'],sha256=hashlib.sha256(data).hexdigest())))
     else:sys.stdout.buffer.write(data)
 
+def document(action,file):
+    import re
+    if (not file.is_absolute() or file.parent.name!='DocBackups' or file.is_symlink()
+        or file.parent.is_symlink() or not re.fullmatch('[a-f0-9]{64}-[a-f0-9-]{36}[.]json[.]sealed',file.name)):
+        raise ValueError()
+    purpose='enterprise/docx/'+file.name[:64]
+    if action=='document-save':
+        data=sys.stdin.buffer.read(64*1024*1024+1)
+    elif action=='document-read' and not sys.stdout.isatty():
+        data=protect(file.read_bytes(),purpose,True)
+    else:raise ValueError()
+    if len(data)>64*1024*1024:raise ValueError()
+    obj=json.loads(data)
+    if (obj.get('format')!='feishu-docx-v1' or not isinstance(obj['blocks'],list) or not obj['blocks']
+        or hashlib.sha256(obj['document_id'].encode()).hexdigest()!=file.name[:64]):raise ValueError()
+    if action=='document-save':
+        seal(file,data,purpose,True)
+        print(hashlib.sha256(data).hexdigest())
+    else:sys.stdout.buffer.write(data)
+
 if __name__=='__main__':
-    try:board(sys.argv[1],Path(sys.argv[2]))
+    try:
+        handler=document if sys.argv[1].startswith('document-') else board
+        target=Path(sys.argv[2])
+        # Windows can open a long absolute local backup path without changing machine policy.
+        if os.name=='nt' and target.is_absolute() and len(target.drive)==2 and len(str(target))>=240:
+            if '..' in target.parts:raise ValueError()
+            target=Path('\\\\?\\'+str(target))
+        handler(sys.argv[1],target)
     except Exception:sys.exit(1)
 ~~~
 <!-- /feishu-src -->
@@ -1278,9 +1680,32 @@ $info=Get-ScheduledTaskInfo -TaskName $name -TaskPath '\'
 ~~~
 <!-- /feishu-src -->
 
+### desktop.py
+
+<!-- feishu-src desktop.py 92a64ba7f55c9191abd4197440cca7c2260fc2e4ed25b9b52359588976c35298 -->
+~~~python
+"""Local Windows workstation guard. Background tasks do not enroll or reconfigure users."""
+import os,sys
+
+def local_desktop():
+    if sys.platform!='win32':return False
+    indicators='SSH_CLIENT SSH_CONNECTION SSH_TTY WSL_INTEROP WSL_DISTRO_NAME REMOTE_CONTAINERS CODESPACES CONTAINER_SANDBOX_MOUNT_POINT'
+    if any(os.getenv(n) for n in indicators.split()) or os.getenv('SESSIONNAME','').upper().startswith('RDP-'):
+        return False
+    import ctypes as C
+    v=sys.getwindowsversion()
+    if v.major!=10 or v.product_type!=1:return False
+    k=C.WinDLL('kernel32',use_last_error=True)
+    k.WTSGetActiveConsoleSessionId.restype=C.c_ulong
+    session=C.c_ulong()
+    return bool(k.ProcessIdToSessionId(os.getpid(),C.byref(session)) and 0<session.value<0xffffffff
+        and session.value==k.WTSGetActiveConsoleSessionId() and not C.windll.user32.GetSystemMetrics(0x1000))
+~~~
+<!-- /feishu-src -->
+
 ### server.cjs
 
-<!-- feishu-src server.cjs 0f10c20985f77599be1619eddeb5e2b81269638d24d183038fff9599e573a2d8 -->
+<!-- feishu-src server.cjs 4b69326899a08b4c47006ed20f8ffd27c700152deb0a7440741936821256c094 -->
 ~~~javascript
 'use strict';
 // Official stdio SDK, user identity only. This distribution handles OAuth in authkit.py.
@@ -1328,10 +1753,14 @@ async function start(){
     mode:'stdio',tokenMode:'user_access_token',toolNameCase:'snake',domain:'https://open.feishu.cn',
     oauth:false,userAccessToken:{getter:async()=>{const r=await token();if(!r.token)throw Error('授权无效');return r.token}}
   });
-  if(profile==='enterprise')require('./enterprise-tools.cjs').registerEnterpriseTools(mcpServer,{
-    fromCli,boardStateDir:path.join(boot.folder,'Boards'),fetchImpl:fetch,
-    grant:async()=>(await pipe('grant')).scopes,token
-  });
+  if(profile==='enterprise'){
+    const deps={
+      fromCli,boardStateDir:path.join(boot.folder,'Boards'),fetchImpl:fetch,
+      grant:async()=>(await pipe('grant')).scopes,token,stateDir:boot.folder
+    };
+    require('./enterprise-tools.cjs').registerEnterpriseTools(mcpServer,deps);
+    require('./migration-tools.cjs').registerMigrationTools(mcpServer,deps);
+  }
   await mcpServer.connect(new StdioServerTransport());
   process.stdin.once('end',()=>fromCli('./auth/store.js').authStore.fileWatcher?.close());
 }
@@ -1341,7 +1770,7 @@ start().catch(()=>{process.stderr.write('Feishu MCP startup failed. Run check an
 
 ### enterprise-tools.cjs
 
-<!-- feishu-src enterprise-tools.cjs 78a68d0ebcef577570873637b27503c5e8371aa088158c477434a6d04e0dbba0 -->
+<!-- feishu-src enterprise-tools.cjs 92c2537838109c820b78a38ef148f3e7872580926188f5628e271173da3ebcfe -->
 ~~~javascript
 'use strict';
 
@@ -1349,11 +1778,9 @@ const { randomUUID } = require('node:crypto');
 const { BoardError, withBoardLock, inspectBoard, guardedOverwrite,
   listBackups,loadBackup,validateSnapshot } = require('./board-guard.cjs');
 const { prepareRebuild } = require('./board-rebuild.cjs');
-const { readImage, multipart } = require('./enterprise-image.cjs');
 const BOARD_READ = 'board:whiteboard:node:read';
 const BOARD_CREATE = 'board:whiteboard:node:create';
 const BOARD_UPDATE = 'board:whiteboard:node:update';
-const MEDIA = 'docs:document.media:upload';
 const SEARCH_SCOPE = 'search:docs:read';
 const SEARCH_URL = '/open-apis/search/v2/doc_wiki/search';
 const domain = 'https://open.feishu.cn';
@@ -1598,21 +2025,6 @@ function registerEnterpriseTools(server, { fromCli, grant, token, fetchImpl, boa
     }
   });
 
-  register('drive_v1_media_uploadAll',
-    '上传本地 PNG/JPG/GIF/WebP/BMP 图片，最大 20 MiB。返回 file_token，挂载到文档或记录需另行调用。预览仅在本机校验文件。',
-    { data:z.strictObject({
-      file_path:z.string().min(1).describe('用户指定的本地图片绝对路径'),
-      parent_type:z.enum(['docx_image','bitable_image','bitable_file','whiteboard','sheet_image','mindnote_image']),
-      parent_node:identifier.describe('文档图片块 ID、多维表格 app_token、画板 token 或相应素材挂载点'),
-      extra:z.strictObject({ drive_route_token:identifier }).optional()
-    }) }, [MEDIA], false, async ({data}) => {
-      const image = await readImage(data.file_path).catch(() => {
-        throw new Notice('请选择本地普通图片文件，核对文件头、扩展名、路径和大小（上限 20 MiB）。');
-      });
-      return { method:'POST', url:'/open-apis/drive/v1/medias/upload_all', body:() => multipart(data,image),
-        summary:{ parent_type:data.parent_type, file_name:image.name, size:image.bytes.length, mime:image.type } };
-    });
-
   // 使用安装版本的飞书字段、视图定义。路径及方法仅取自指定的四个接口。
   for (const [action, scope, description] of [
     ['appTableField.create','base:field:create','新增多维表格字段。'],
@@ -1662,7 +2074,7 @@ module.exports = { registerEnterpriseTools };
 
 ### enterprise-image.cjs
 
-<!-- feishu-src enterprise-image.cjs 434f27f566796e011ebf1f53479f73266c0452330b5ccab67d530d6aec4c6511 -->
+<!-- feishu-src enterprise-image.cjs 1663bcab279f1ec3a9563742ffa9c978f13b4e020d8ec538c576537a4818bd76 -->
 ~~~javascript
 'use strict';
 
@@ -1719,13 +2131,710 @@ function multipart(data, image) {
   form.set('file', new Blob([image.bytes], { type:image.type }), image.name);
   return form;
 }
-module.exports = { readImage, multipart };
+module.exports = { readImage, multipart, localPath, imageType };
+~~~
+<!-- /feishu-src -->
+
+### migration-tools.cjs
+
+<!-- feishu-src migration-tools.cjs eaedb9a8833b3f4d7d250ec2715639ece2a5f90daee8ad15dfcb564f65a8f814 -->
+~~~javascript
+'use strict';
+const {registry}=require('./migration-api.cjs');
+const {registerDocs}=require('./migration-docs.cjs');
+const {registerStructure}=require('./migration-structure.cjs');
+const {registerMedia}=require('./migration-media.cjs');
+function registerMigrationTools(server,deps){
+  const api=registry(server,deps);
+  registerDocs(api);
+  registerStructure(api);
+  registerMedia(api);
+}
+module.exports={registerMigrationTools};
+~~~
+<!-- /feishu-src -->
+
+### migration-api.cjs
+
+<!-- feishu-src migration-api.cjs 88ab72cde33b1f2db241be852dcc924b9376b273d925cee039433c9211d5646a -->
+~~~javascript
+'use strict';
+const {createHash,randomUUID}=require('node:crypto');
+const {setTimeout:sleep}=require('node:timers/promises');
+const {enterprise}=require('./profiles.json');
+const origin='https://open.feishu.cn';
+const ID=/^[A-Za-z0-9_-]{1,128}$/;
+const HEX=/^[0-9a-f]{64}$/;
+class Failure extends Error {
+  constructor(status,details={}) {super(status);this.details=details;}
+}
+function requireThat(ok,reason,details) { if(!ok)throw new Failure(reason,details); }
+function checkId(id) {requireThat(typeof id==='string'&&ID.test(id),'invalid_resource_identifier');return id;}
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const fingerprint=value=>sha(JSON.stringify(value,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
+  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v));
+const same=(a,b)=>fingerprint(a)===fingerprint(b);
+function absent(granted,scopes) {
+  const approved=new Set(Array.isArray(granted)?granted:[]);
+  return scopes.filter(s=>!approved.has(s));
+}
+const scopes={
+  document:['docx:document:readonly','docx:document:write_only'],
+  remove_blocks:['docx:document:readonly','docx:document'],
+  convert:['docx:document.block:convert'],
+  embedded_base:['docx:document:readonly','docx:document:write_only','base:table:read'],
+  new_app:['base:app:create'], new_table:['base:table:create'],base_metadata:['base:app:read'],
+  design:['base:field:read','base:field:create','base:field:update','base:view:read','base:view:write_only'],
+  records:['base:record:read','base:record:retrieve','base:record:create','base:record:update'],
+  attachments:['docs:document.media:upload','docs:document.media:download'],
+  file_download:['drive:file:download'],board:['board:whiteboard:node:read','board:whiteboard:node:create','board:whiteboard:node:update'],
+  wiki:['wiki:node:read','wiki:node:retrieve','wiki:node:create','wiki:node:update'],
+  archive:['wiki:node:read','wiki:node:retrieve','wiki:node:move'], copy:['wiki:node:copy'],
+  access:['docs:permission.member:auth','docs:permission.member:retrieve','docs:permission.setting:read'],
+  comments:['docs:document.comment:read']
+};
+function report(granted){
+  const missing=absent(granted,enterprise.scopes);
+  return {version:enterprise.version,profile:enterprise.name,expected_tools:enterprise.expected.length,
+    requested_scopes:enterprise.scopes.length,missing_scopes:missing,
+    missing_by_operation:Object.fromEntries(Object.entries(scopes).map(([k,s])=>[k,absent(granted,s)])),
+    next:missing.length?'核对企业应用已批准和已发布的用户权限，再由本人运行 login enterprise。':'用目标对象检查阅读、编辑、复制和下载权限。',
+    limits:['仅核对本机已记录的用户授权，不能证明当前令牌、目标权限或宿主过滤情况。',
+      '移动仅限知识空间内或跨知识空间。桌面和窄屏实显、同事实际阅读须独立验证。']};
+}
+function rpcResult(data,error=false){return {content:[{type:'text',text:JSON.stringify(data)}],...(error?{isError:true}:{})};}
+function validatePlan(args,plan,requiredConfirm){
+  const hash=fingerprint(plan);
+  if(args.dry_run===false){
+    requireThat(args.expected_hash===hash,'preview_required_or_target_changed');
+    for(const field of requiredConfirm||[])requireThat(args[field]===true,'confirmation_required',{field});
+  }
+  return hash;
+}
+function responseFailure(res,code,write){
+  const raw=res?.headers?.get('x-tt-logid')||res?.headers?.get('x-request-id');
+  const details={http_status:res?.status,code:Number.isSafeInteger(code)?code:undefined,
+    log_id:typeof raw==='string'&&ID.test(raw)?raw:undefined};
+  const reason=code===99991679?'user_scope_missing':code===99991672?'app_scope_missing':
+    res?.status===403?'permission_denied':(res?.status===429||code===99991400)?'rate_limited':
+    write&&(!res||res.status>=500||!Number.isSafeInteger(code))?'submission_unconfirmed':'request_failed';
+  throw new Failure(reason,details);
+}
+// One context per call. Never re-send a mutating request on transport or readback failure.
+function context(deps,required){
+  let access,deadline=0;
+  const progress={};
+  const now=()=>Date.now();
+  const nextWrite={};
+  async function request(route,method='GET',data,binary=false){
+    requireThat(/^\/open-apis\/(docx|drive|bitable|wiki|board)\/v[12]\//.test(route)&&!route.includes('..'),'invalid_endpoint');
+    const write=method!=='GET';
+    const group=route.startsWith('/open-apis/docx/')?'doc':route.startsWith('/open-apis/drive/')?'media':null;
+    if(write&&group){
+      const left=(nextWrite[group]||0)-now();
+      if(left>0)await sleep(left);
+      nextWrite[group]=now()+(group==='doc'?350:220);
+    }
+    if(!access||now()>deadline){
+      access=await deps.token();
+      const missing=absent(access?.scopes,required);
+      requireThat(access?.token&&!missing.length,'user_scope_missing',{missing_scopes:missing});
+      deadline=now()+240000;
+    }
+    const opt={method,headers:{Authorization:'Bearer '+access.token},redirect:'error',signal:AbortSignal.timeout(binary?240000:90000)};
+    if(data instanceof FormData)opt.body=data;
+    else if(data!==undefined){opt.body=JSON.stringify(data);opt.headers['Content-Type']='application/json; charset=utf-8';}
+    else opt.headers['Cache-Control']='no-cache';
+    let res,parsed;
+    if(write)progress.write_started=true;
+    try {
+      res=await deps.fetchImpl(origin+route,opt);
+      if(binary&&res.status===200)return res;
+      parsed=await res.json();
+    }catch{responseFailure(res,undefined,write);}
+    if(!res.ok||parsed?.code!==0)responseFailure(res,parsed?.code,write);
+    return parsed.data??{};
+  }
+  async function pages(route,key='items',size=500){
+    const items=[],seen=new Set();let cursor;
+    do {
+      const query=new URLSearchParams({page_size:String(size)});
+      if(cursor)query.set('page_token',cursor);
+      const result=await request(route+(route.includes('?')?'&':'?')+query);
+      requireThat(Array.isArray(result[key]),'invalid_page');
+      items.push(...result[key]);
+      if(!result.has_more)return items;
+      cursor=result.page_token;
+      requireThat(typeof cursor==='string'&&cursor.length>0&&!seen.has(cursor),'invalid_pagination');
+      seen.add(cursor);
+    }while(cursor);
+    throw new Failure('incomplete_pagination');
+  }
+  return {request,pages,progress,stateDir:deps.stateDir,uuid:randomUUID};
+}
+function registry(server,deps){
+  const {z}=deps.fromCli('zod');
+  const id=z.string().regex(ID),hash=z.string().regex(HEX);
+  const useUAT=z.literal(true).optional().describe('仅使用企业用户身份');
+  const guarded={dry_run:z.boolean().default(true),expected_hash:hash.optional().describe('预览返回的请求与现场摘要')};
+  function tool(name,description,fields,required,handler,opts={}){
+    const write=!!fields.dry_run;
+    server.registerTool(name,{
+      description:description+(write?' 默认仅预览。实际提交需明确获准，传 dry_run=false。':''),
+      inputSchema:z.strictObject({...fields,useUAT}),
+      annotations:{readOnlyHint:!write&&!opts.localWrite,destructiveHint:!!opts.destructive,idempotentHint:!write&&!opts.localWrite,openWorldHint:!opts.localOnly}
+    },async args=>{
+      const ctx=context(deps,required);
+      try {
+        const grant=await deps.grant();
+        const missing=absent(grant,required);
+        if(missing.length)throw new Failure('user_scope_missing',{missing_scopes:missing});
+        const {imageContent,...value}=await handler(ctx,args,grant);
+        const result=rpcResult({...value,...(write?{dry_run:args.dry_run!==false}:{})});
+        if(imageContent)result.content.push(imageContent);
+        return result;
+      } catch(e) {
+        const action=ctx.progress.write_started?'先回读当前对象，确认已有结果后接续。禁止盲重试。':'核对参数、用户授权和目标资源权限。';
+        return rpcResult({error:e instanceof Failure?e.message:'operation_failed',
+          ...(e instanceof Failure?e.details:{}),required_scopes:required,progress:ctx.progress,next:action},true);
+      }
+    });
+  }
+  tool('migration_v1_capabilities','只读检查企业 MCP 包版本、本人记录的用户授权与各移植步骤所缺范围。不能代替目标权限和真实显示检查。',{},[],async(_c,_a,grant)=>report(grant),{localOnly:true});
+  return {z,id,hash,guarded,tool};
+}
+module.exports={Failure,requireThat,checkId,sha,fingerprint,same,validatePlan,registry,scopes,responseFailure,report};
+~~~
+<!-- /feishu-src -->
+
+### migration-docs.cjs
+
+<!-- feishu-src migration-docs.cjs e6dbfc56b1056d13e679e1f3fa1d11fe000dc565a61a2d6720a45ba0deb2556a -->
+~~~javascript
+'use strict';
+const path=require('node:path');
+const fs=require('node:fs/promises');
+const {runBackup}=require('./board-guard.cjs');
+const {Failure,requireThat:check,checkId,sha,validatePlan,same,scopes}=require('./migration-api.cjs');
+const docRoot=id=>'/open-apis/docx/v1/documents/'+checkId(id);
+const blockUrl=p=>docRoot(p.document_id)+'/blocks/'+checkId(p.block_id);
+const byRev=rev=>'?document_revision_id='+rev;
+const query=(rev,token)=>byRev(rev)+'&client_token='+token;
+async function revision(ctx,id){
+  const {document}=await ctx.request(docRoot(id));
+  check(document?.document_id===id&&Number.isSafeInteger(document.revision_id)&&document.revision_id>0,'invalid_document_revision');
+  return document.revision_id;
+}
+async function block(ctx,p,rev){
+  const {block}=await ctx.request(blockUrl(p)+byRev(rev));
+  check(block?.block_id===p.block_id&&Number.isInteger(block.block_type),'invalid_block');
+  return block;
+}
+function childIds(b){
+  const ids=b.children??[];
+  check(Array.isArray(ids)&&new Set(ids).size===ids.length,'invalid_child_list');
+  return ids.map(checkId);
+}
+async function tree(ctx,id,rev){
+  const blocks=await ctx.pages(docRoot(id)+'/blocks'+byRev(rev));
+  const byId=new Map(blocks.map(b=>[checkId(b.block_id),b]));
+  check(byId.size===blocks.length&&byId.get(id)?.block_type===1,'invalid_document_tree');
+  for(const b of blocks)for(const c of childIds(b))check(byId.has(c),'missing_child_block');
+  check(await revision(ctx,id)===rev,'document_changed');
+  return {blocks,byId};
+}
+async function archiveFile(ctx,id,uuid,create){
+  const dir=path.join(ctx.stateDir,'DocBackups');
+  if(create)await fs.mkdir(dir,{recursive:true,mode:0o700});
+  const st=await fs.lstat(dir);
+  check(st.isDirectory()&&!st.isSymbolicLink(),'unsafe_backup_directory');
+  return path.join(dir,sha(id)+'-'+uuid+'.json.sealed');
+}
+async function snapshot(ctx,id,rev){
+  const {blocks,byId}=await tree(ctx,id,rev);
+  const backup_id=ctx.uuid();
+  const file=await archiveFile(ctx,id,backup_id,true);
+  const bytes=Buffer.from(JSON.stringify({format:'feishu-docx-v1',document_id:id,document_revision_id:rev,
+    captured_at:new Date().toISOString(),blocks}));
+  try{
+    check(bytes.length<=64*1024*1024,'snapshot_too_large');
+    const hash=sha(bytes);
+    const saved=await runBackup(file,bytes,'document');
+    check(saved.toString().trim()===hash,'snapshot_verification_failed');
+    const verify=await runBackup(file,null,'document');
+    try{check(sha(verify)===hash,'snapshot_verification_failed');}finally{verify.fill(0);}
+    return {byId,receipt:{backup_id,document_id:id,document_revision_id:rev,blocks:blocks.length,sha256:hash}};
+  }catch(e){if(e instanceof Failure)throw e;throw new Failure('snapshot_not_verified');}
+  finally{bytes.fill(0);}
+}
+async function snapshotTool(ctx,{path:p,backup_id,offset,count}){
+  const id=p.document_id;
+  if(!backup_id)return (await snapshot(ctx,id,await revision(ctx,id))).receipt;
+  const file=await archiveFile(ctx,id,backup_id,false);
+  const stat=await fs.lstat(file);
+  check(stat.isFile()&&!stat.isSymbolicLink()&&stat.nlink===1&&stat.size<=66*1024*1024,'invalid_snapshot');
+  const bytes=await runBackup(file,null,'document');
+  try{
+    const obj=JSON.parse(bytes);
+    check(obj.document_id===id&&obj.format==='feishu-docx-v1','wrong_document');
+    return {backup_id,document_revision_id:obj.document_revision_id,sha256:sha(bytes),captured_at:obj.captured_at,
+      total:obj.blocks.length,offset,has_more:offset+count<obj.blocks.length,items:obj.blocks.slice(offset,offset+count)};
+  }finally{bytes.fill(0);}
+}
+async function remove(ctx,args){
+  const {path:p,data:{start_index:start,end_index:end}}=args;
+  const rev=await revision(ctx,p.document_id);
+  const parent=await block(ctx,p,rev);
+  const ids=childIds(parent);
+  check(start<end&&end<=ids.length,'invalid_half_open_interval');
+  check(![24,31].includes(parent.block_type)&&!([19,25,32].includes(parent.block_type)&&end-start===ids.length),'unsupported_parent_or_all_children');
+  const targets=ids.slice(start,end);
+  const plan={path:p,data:args.data,document_revision_id:rev,block_ids:targets};
+  const expected_hash=validatePlan(args,plan,['confirm_delete','backup_verified']);
+  if(args.dry_run!==false)return {...plan,status:'preview',expected_hash};
+  check(same(args.expected_block_ids||[],targets),'block_id_mismatch');
+  const {byId,receipt}=await snapshot(ctx,p.document_id,rev);
+  ctx.progress.snapshot=receipt;
+  check(byId.has(p.block_id)&&same(childIds(byId.get(p.block_id)),ids)&&targets.every(x=>byId.has(x)),'snapshot_target_mismatch');
+  check(same(childIds(await block(ctx,p,rev)),ids)&&await revision(ctx,p.document_id)===rev,'document_changed');
+  const key=ctx.progress.client_token=ctx.uuid();
+  const out=await ctx.request(blockUrl(p)+'/children/batch_delete'+query(rev,key),'DELETE',args.data);
+  const latest=await revision(ctx,p.document_id);
+  const remaining=childIds(await block(ctx,p,latest));
+  check(latest>rev&&out.document_revision_id===latest&&same(remaining,ids.slice(0,start).concat(ids.slice(end))),
+    'readback_mismatch',{document_revision_id:latest});
+  return {status:'verified',snapshot:receipt,document_revision_id:latest,removed_block_ids:targets,client_token:key};
+}
+async function children(ctx,p,rev){
+  const parent=await block(ctx,p,rev);
+  const ids=childIds(parent);
+  if(!ids.length)return [];
+  const children=await ctx.pages(blockUrl(p)+'/children'+byRev(rev));
+  check(same(children.map(b=>b.block_id),ids),'child_list_changed');
+  return children;
+}
+async function ensureBase(ctx,args){
+  const p=args.path;
+  const rev=await revision(ctx,p.document_id);
+  const nodes=await children(ctx,p,rev);
+  const bases=nodes.filter(b=>b.block_type===18&&b.bitable&&!b.reference_base);
+  let base;
+  if(args.existing_block_id){
+    base=bases.find(b=>b.block_id===args.existing_block_id);
+    check(base,'requested_base_not_found');
+  }else{
+    check(bases.length<2,'select_existing_block',{candidates:bases.map(b=>b.block_id)});
+    base=bases[0];
+  }
+  const index=args.index??nodes.length;
+  const created=!base;
+  if(!base){
+    check(index<=nodes.length,'invalid_insert_index');
+    const plan={path:p,index,document_revision_id:rev,children:[{block_type:18,bitable:{view_type:1}}]};
+    const expected_hash=validatePlan(args,plan);
+    if(args.dry_run!==false)return {status:'preview',...plan,expected_hash};
+    check(await revision(ctx,p.document_id)===rev,'document_changed');
+    const key=ctx.progress.client_token=ctx.uuid();
+    const result=await ctx.request(blockUrl(p)+'/children'+query(rev,key),'POST',{index,children:plan.children});
+    const newId=ctx.progress.block_id=checkId(result.children?.[0]?.block_id);
+    const after=await revision(ctx,p.document_id);
+    check(after>rev&&childIds(await block(ctx,p,after))[index]===newId,'base_position_mismatch');
+    base=await block(ctx,{document_id:p.document_id,block_id:newId},after);
+  }
+  ctx.progress.block_id=base.block_id;
+  const parts=/^([a-zA-Z0-9]+)_(tbl[a-zA-Z0-9]+)$/.exec(base.bitable?.token||'');
+  check(base.block_type===18&&!base.reference_base&&parts,'not_a_native_embedded_base');
+  const [,app_token,table_id]=parts;
+  const tables=await ctx.pages('/open-apis/bitable/v1/apps/'+app_token+'/tables','items',100);
+  check(tables.some(t=>t.table_id===table_id),'base_not_readable_yet',{app_token,table_id});
+  return {status:created?'verified':'reused',block_id:base.block_id,app_token,table_id,view_type:base.bitable.view_type};
+}
+function registerDocs({z,id,hash,tool,guarded}){
+  const path=z.strictObject({document_id:id,block_id:id});
+  const offset=z.number().int().min(0);
+  tool('docx_v1_document_snapshot','按固定版本分页保存并校验本机加密正文快照。传 backup_id 分页取回本篇原始块。仅保存块和引用，不含素材、画板内容、评论或历史版本。',
+    {path:z.strictObject({document_id:id}),backup_id:z.uuidv4().optional(),offset:offset.default(0),count:z.number().int().min(1).max(100).default(25)},
+    [scopes.document[0]],snapshotTool,{localWrite:true});
+  tool('docx_v1_documentBlockChildren_batchDelete','移除父块的连续子块，索引从 0 起、左闭右开。先核实独有内容、原件与可恢复备份，获准后传预览的 expected_hash、block_ids 作为 expected_block_ids 和两个确认。提交前另存加密快照并复核，按实际版本删除后回读。',
+    {path,data:z.strictObject({start_index:offset,end_index:z.number().int().positive()}),...guarded,expected_block_ids:z.array(id).min(1).optional(),
+      confirm_delete:z.boolean().optional(),backup_verified:z.boolean().optional()},scopes.remove_blocks,remove,{destructive:true});
+  tool('docx_v1_documentBitable_ensure','在指定父块查找并复用原生内嵌多维表格。没有才按 index 创建 18 号块并核对数据表。多张时用 existing_block_id 选择。回读未就绪先重查，不能以独立表代替。',
+    {path,index:offset.optional(),existing_block_id:id.optional(),...guarded},scopes.embedded_base,ensureBase);
+}
+module.exports={registerDocs,docRoot,blockUrl,byRev,query,revision,block,childIds,tree};
+~~~
+<!-- /feishu-src -->
+
+### migration-structure.cjs
+
+<!-- feishu-src migration-structure.cjs 37761f5f752e3e0e48195abbb7266417476de3d79708d54436851c0c5cec5162 -->
+~~~javascript
+'use strict';
+const {requireThat:check,checkId,same,validatePlan,scopes}=require('./migration-api.cjs');
+const {blockUrl,query,revision,block,childIds,tree}=require('./migration-docs.cjs');
+
+function makeTable(rows,header){
+  const width=rows[0].length;
+  check(rows.every(row=>row.length===width),'ragged_table');
+  check(1+2*width*rows.length<=1000,'use_smaller_table_or_append_rows');
+  const root={block_type:31,block_id:'tblroot',table:{property:{row_size:rows.length,column_size:width,header_row:header}},children:[]};
+  const descendants=[root];
+  for(const [i,val] of rows.flat().entries()){
+    const cell='c'+i,text='p'+i;
+    const item=typeof val==='string'?{text:val}:val;
+    const run={content:item.text};
+    if(item.link){
+      let parsed;try{parsed=new URL(item.link);}catch{}
+      check(parsed&&['https:','http:'].includes(parsed.protocol)&&!parsed.username&&!parsed.password&&item.text.length,'invalid_cell_link');
+      run.text_element_style={link:{url:encodeURIComponent(item.link)}};
+    }
+    root.children.push(cell);
+    descendants.push({block_type:32,block_id:cell,table_cell:{},children:[text]},
+      {block_type:2,block_id:text,text:{elements:[{text_run:run}]},children:[]});
+  }
+  return {children_id:[root.block_id],descendants};
+}
+function verifyTable(byId,tableId,rows){
+  const t=byId.get(tableId);
+  const cols=rows[0].length;
+  check(t?.block_type===31&&t.table?.property?.row_size===rows.length&&t.table.property.column_size===cols,'table_shape_mismatch');
+  const cells=t.table.cells??childIds(t);
+  check(Array.isArray(cells)&&cells.length===cols*rows.length&&new Set(cells).size===cells.length,'table_cells_mismatch');
+  const bad=[];
+  for(const [i,item] of rows.flat().entries()){
+    const target=typeof item==='string'?{text:item}:item;
+    const cell=byId.get(cells[i]);
+    const lines=cell?.block_type===32?childIds(cell).map(id=>byId.get(id)):[];
+    const runs=lines[0]?.text?.elements??[];
+    const text=runs.map(x=>x.text_run?.content??'').join('');
+    const links=runs.every(x=>{
+      const link=x.text_run?.text_element_style?.link?.url;
+      return x.text_run&&(link===target.link||!!target.link&&link===encodeURIComponent(target.link));
+    });
+    if(lines.length!==1||lines[0]?.block_type!==2||text!==target.text||!links)bad.push([Math.floor(i/cols),i%cols]);
+  }
+  check(!bad.length,'table_readback_mismatch',{failed_cells:bad});
+}
+async function createTable(ctx,args){
+  const {path:p,data:{rows,index,header_row}}=args;
+  const body={index,...makeTable(rows,header_row)};
+  const rev=await revision(ctx,p.document_id);
+  const ids=childIds(await block(ctx,p,rev));
+  check(index<=ids.length,'invalid_insert_index');
+  const expected_hash=validatePlan(args,{path:p,body,rev,ids});
+  const summary={rows:rows.length,columns:rows[0].length,cells:rows.length*rows[0].length,index};
+  if(args.dry_run!==false)return {status:'preview',...summary,document_revision_id:rev,expected_hash};
+  check(await revision(ctx,p.document_id)===rev,'document_changed');
+  const key=ctx.progress.client_token=ctx.uuid();
+  const result=await ctx.request(blockUrl(p)+'/descendant'+query(rev,key),'POST',body);
+  const newId=ctx.progress.table_block_id=checkId(result.block_id_relations?.find(r=>r.temporary_block_id==='tblroot')?.block_id??result.children?.[0]?.block_id);
+  const after=await revision(ctx,p.document_id);
+  check(after>rev,'table_revision_unchanged');
+  const {byId}=await tree(ctx,p.document_id,after);
+  check(childIds(byId.get(p.block_id))[index]===newId,'table_position_mismatch');
+  verifyTable(byId,newId,rows);
+  return {status:'verified',...summary,block_id:newId,document_revision_id:after,source_removed:false};
+}
+const wikiRoot='/open-apis/wiki/v2/spaces/';
+async function getNode(ctx,id){
+  const {node:n}=await ctx.request(wikiRoot+'get_node?token='+checkId(id)+'&obj_type=wiki');
+  check(n?.node_token===id&&n.obj_token&&n.space_id&&typeof n.has_child==='boolean','invalid_wiki_node');
+  return n;
+}
+function nodeSummary(n){
+  const {node_token,space_id,parent_node_token='',obj_token,obj_type,title,has_child,obj_edit_time}=n;
+  return {node_token,space_id,parent_node_token,obj_token,obj_type,title,has_child,obj_edit_time};
+}
+async function subtree(ctx,from,dest){
+  const queue=[from],seen=new Set();
+  for(const n of queue){
+    check(!seen.has(n.node_token)&&n.node_token!==dest&&n.space_id===from.space_id,'invalid_or_nested_destination');
+    seen.add(n.node_token);
+    if(n.has_child){
+      const children=await ctx.pages(wikiRoot+checkId(n.space_id)+'/nodes?parent_node_token='+checkId(n.node_token),'items',50);
+      check(children.length&&children.every(c=>c.parent_node_token===n.node_token&&typeof c.has_child==='boolean'),'incomplete_subtree');
+      queue.push(...children);
+    }
+  }
+  return queue.map(nodeSummary);
+}
+async function moveNode(ctx,args){
+  const {path:p,data:d}=args;
+  const from=await getNode(ctx,p.node_token);
+  check(from.space_id===p.space_id,'source_space_changed');
+  const target=await getNode(ctx,d.target_parent_token);
+  check(d.target_space_id===target.space_id&&target.node_type!=='shortcut','invalid_destination');
+  check(from.node_token!==target.node_token,'invalid_destination');
+  if(from.parent_node_token===target.node_token)return {status:'already_there',node_token:from.node_token};
+  const moved=await subtree(ctx,from,target.node_token);
+  const confirmations=['confirm_move','backup_verified'];
+  if(moved.length>1)confirmations.push('confirm_subtree');
+  if(from.space_id!==target.space_id)confirmations.push('confirm_cross_space');
+  const plan={source:nodeSummary(from),target:nodeSummary(target),moved};
+  const expected_hash=validatePlan(args,plan,confirmations);
+  if(args.dry_run!==false)return {status:'preview',expected_hash,...plan,confirmations};
+  check(same(plan.source,nodeSummary(await getNode(ctx,p.node_token)))&&same(plan.target,nodeSummary(await getNode(ctx,target.node_token))),'wiki_node_changed');
+  const dest=wikiRoot+p.space_id+'/nodes/'+p.node_token+'/move';
+  const result=await ctx.request(dest,'POST',d);
+  const nodeId=ctx.progress.node_token=checkId(result.node?.node_token??p.node_token);
+  const final=await getNode(ctx,nodeId);
+  check(final.space_id===target.space_id&&final.parent_node_token===target.node_token&&final.obj_token===from.obj_token,'move_readback_mismatch');
+  const after=await subtree(ctx,final,'');
+  const edges=rows=>rows.map((n,i)=>[n.obj_token,n.obj_type,i?rows.find(r=>r.node_token===n.parent_node_token)?.obj_token:'root']).sort();
+  check(same(edges(after),edges(moved)),'move_subtree_mismatch');
+  return {status:'verified',node:nodeSummary(final),previous_parent:from.parent_node_token??'',previous_space:from.space_id,moved_count:after.length};
+}
+function registerStructure({z,id,tool,guarded}){
+  const text=z.string().max(10000);
+  const cell=z.union([text,z.strictObject({text,link:z.string().min(1).max(4096).optional()})]);
+  tool('docx_v1_documentTable_create','在指定父块的 index 位置插入原生表格。rows 为矩形二维数组，单元格可为文本或 {text,link}。每次最多 499 格。提交后逐格回读，保留源代码块。',
+    {path:z.strictObject({document_id:id,block_id:id}),...guarded,data:z.strictObject({index:z.number().int().min(0),
+      header_row:z.boolean().default(true),rows:z.array(z.array(cell).min(1).max(499)).min(1).max(499)})},scopes.document,createTable);
+  tool('wiki_v2_spaceNode_move','将节点及子树移动到明确获准的知识库父节点，不是移出知识库。先核对来源、归档位置、子页与继承权限。正式执行需回传 expected_hash 及预览列出的全部确认。',
+    {path:z.strictObject({space_id:id,node_token:id}),data:z.strictObject({target_space_id:id,target_parent_token:id}),...guarded,
+      confirm_move:z.boolean().optional(),backup_verified:z.boolean().optional(),confirm_subtree:z.boolean().optional(),
+      confirm_cross_space:z.boolean().optional()},scopes.archive,moveNode,{destructive:true});
+}
+module.exports={registerStructure};
+~~~
+<!-- /feishu-src -->
+
+### migration-media.cjs
+
+<!-- feishu-src migration-media.cjs 407826bb84e93c39dfe041d7aa13ed7aabf790468686e4b82d539ff045148aba -->
+~~~javascript
+'use strict';
+const path=require('node:path');
+const fs=require('node:fs/promises');
+const {createHash}=require('node:crypto');
+const {readImage,multipart,localPath,imageType}=require('./enterprise-image.cjs');
+const {requireThat:check,checkId,sha,Failure,validatePlan,scopes}=require('./migration-api.cjs');
+const {blockUrl,query,revision,block,childIds}=require('./migration-docs.cjs');
+const media='/open-apis/drive/v1/medias/';
+const MiB=1024*1024;
+const direct=20*MiB;
+const formats=new Set(('pdf html htm doc docx ppt pptx xls xlsx odt ods odp rtf csv tsv txt md zip 7z gz tar rar '+
+  'mp4 mov webm m4v avi mp3 m4a ogg wav flac gif png jpg jpeg webp bmp svg tif tiff '+
+  'qs rds rdata h5 h5ad parquet feather npy npz obj glb gltf stl xmind').split(' '));
+const mime={pdf:'application/pdf',html:'text/html',htm:'text/html',zip:'application/zip',mp4:'video/mp4',mov:'video/quicktime',
+  webm:'video/webm',mp3:'audio/mpeg',csv:'text/csv',tsv:'text/tab-separated-values',txt:'text/plain',md:'text/markdown',
+  docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
+async function readPart(fd,offset,size){
+  const bytes=Buffer.alloc(size);
+  for(let i=0;i<size;){
+    const {bytesRead}=await fd.read(bytes,i,size-i,offset+i);
+    check(bytesRead>0,'local_file_changed');i+=bytesRead;
+  }
+  return bytes;
+}
+function validHeader(name,buf){
+  if(name==='pdf')return buf.includes(Buffer.from('%PDF-'));
+  if(['zip','docx','pptx','xlsx','odt','ods','odp'].includes(name))return buf[0]===0x50&&buf[1]===0x4b;
+  if(['htm','html'].includes(name))return /<(!doctype\s+html|html|head|body|meta|script|div|title|style|svg|main|article|section|p|table)\b/i.test(buf.toString());
+  if(['png','jpeg','jpg','gif','webp','bmp'].includes(name))return imageType(buf)===(name==='jpg'?'jpeg':name);
+  return true;
+}
+async function withSource(filename,isImage,fn){
+  check(localPath(filename)&&!filename.split(/[\\/]/).some(s=>s.startsWith('.')||/^(?:FeishuAgentKit|node_modules)$/i.test(s)),'local_absolute_file_required');
+  const ext=path.extname(filename).slice(1).toLowerCase();
+  const name=path.basename(filename);
+  check(formats.has(ext)&&name.length<=250&&!/(?:^|[_. -])(credentials?|secrets?|passwords?|tokens?|private[-_]key|grant)(?:[_. -]|$)/i.test(name),'file_not_approved');
+  if(isImage){
+    const image=await readImage(filename).catch(()=>{throw new Failure('invalid_image_or_exceeds_20_MiB');});
+    return fn({...image,size:image.bytes.length,sha256:sha(image.bytes),image:true});
+  }
+  const real=await fs.realpath(filename);
+  const canonical=p=>process.platform==='win32'?path.normalize(p).toLowerCase():path.normalize(p);
+  const st=await fs.lstat(filename);
+  check(localPath(real)&&canonical(real)===canonical(filename)&&st.isFile()&&!st.isSymbolicLink()&&st.nlink===1,'local_regular_file_required');
+  const fd=await fs.open(real,'r');
+  try{
+    const stat=await fd.stat();
+    check(stat.isFile()&&stat.ino===st.ino&&stat.size>0&&Number.isSafeInteger(stat.size),'invalid_local_file');
+    const size=stat.size;
+    const head=await readPart(fd,0,Math.min(8192,size));
+    check(validHeader(ext,head),'file_header_mismatch');
+    const hash=createHash('sha256');
+    for(let offset=0;offset<size;offset+=4*MiB)hash.update(await readPart(fd,offset,Math.min(4*MiB,size-offset)));
+    const picture=imageType(head);
+    const type=mime[ext]||(picture?'image/'+picture:'application/octet-stream');
+    return await fn({fd,name,size,type,sha256:hash.digest('hex'),image:!!picture});
+  }finally{await fd.close();}
+}
+const summary=s=>({file_name:s.name,size:s.size,mime:s.type,sha256:s.sha256,transfer:s.size>direct?'chunked':'single'});
+async function upload(ctx,data,source){
+  const {name,size,type}=source;
+  let result;
+  if(size<=direct){
+    const bytes=source.bytes||await readPart(source.fd,0,size);
+    check(sha(bytes)===source.sha256&&(source.bytes||(await source.fd.stat()).size===size),'local_file_changed');
+    result=await ctx.request(media+'upload_all','POST',multipart(data,{name,type,bytes}));
+  }else{
+    const body={file_name:name,parent_type:data.parent_type,parent_node:data.parent_node,size};
+    if(data.extra)body.extra=JSON.stringify(data.extra);
+    const {upload_id,block_size,block_num}=await ctx.request(media+'upload_prepare','POST',body);
+    check(typeof upload_id==='string'&&upload_id&&Number.isSafeInteger(block_size)&&block_size>0&&block_size<=direct&&
+      Number.isSafeInteger(block_num)&&block_num===Math.ceil(size/block_size),'invalid_upload_plan');
+    const hash=createHash('sha256');
+    for(let seq=0;seq<block_num;seq++){
+      const bytes=await readPart(source.fd,seq*block_size,Math.min(block_size,size-seq*block_size));
+      hash.update(bytes);
+      const form=new FormData();
+      form.set('upload_id',upload_id);form.set('seq',String(seq));form.set('size',String(bytes.length));
+      form.set('file',new Blob([bytes],{type:'application/octet-stream'}),'part');
+      await ctx.request(media+'upload_part','POST',form);
+      ctx.progress.completed_parts=seq+1;
+    }
+    check((await source.fd.stat()).size===size&&hash.digest('hex')===source.sha256,'local_file_changed');
+    result=await ctx.request(media+'upload_finish','POST',{upload_id,block_num});
+  }
+  ctx.progress.file_token=checkId(result.file_token);
+  return result.file_token;
+}
+function mediaPath(token,bitable){
+  const endpoint=media+checkId(token)+'/download';
+  if(!bitable)return endpoint;
+  const {table_id,field_id,record_id}=bitable;
+  const extra={bitablePerm:{tableId:table_id,attachments:{[field_id]:{[record_id]:[token]}}}};
+  return endpoint+'?'+new URLSearchParams({extra:JSON.stringify(extra)});
+}
+async function download(ctx,route,args){
+  const response=await ctx.request(route,'GET',undefined,true);
+  const contentType=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+  check(response.body&&!response.headers.has('content-range'),'incomplete_download');
+  const hash=createHash('sha256');
+  const preview=[];
+  let size=0,first=Buffer.alloc(0),file,location,verified=false;
+  try{
+    if(args.save_local){
+      const dir=path.join(ctx.stateDir,'Downloads');
+      await fs.mkdir(dir,{recursive:true,mode:0o700});
+      const st=await fs.lstat(dir);
+      check(st.isDirectory()&&!st.isSymbolicLink(),'unsafe_download_directory');
+      location=path.join(dir,ctx.uuid()+'.download');
+      file=await fs.open(location,'wx',0o600);
+    }
+    for await (const chunk of response.body){
+      size+=chunk.length;hash.update(chunk);
+      if(args.include_image&&size<=4*MiB)preview.push(Buffer.from(chunk));
+      if(first.length<64)first=Buffer.concat([first,Buffer.from(chunk).subarray(0,64-first.length)]);
+      if(file)await file.writeFile(chunk);
+    }
+    const length=response.headers.get('content-length');
+    check(size>0&&(length===null||response.headers.has('content-encoding')||Number(length)===size),'incomplete_download');
+    check(!(/json/i.test(contentType)&&!response.headers.has('content-disposition')&&/^\s*\{\s*"(?:code|msg|error)"/.test(first.toString())),'unexpected_download_response');
+    const sha256=hash.digest('hex');
+    check(!args.expected_sha256||sha256===args.expected_sha256,'download_hash_mismatch',{actual_sha256:sha256,size});
+    if(file){await file.sync();check((await file.stat()).size===size,'download_size_mismatch');}
+    const kind=imageType(first);
+    const imageContent=args.include_image&&size<=4*MiB&&['png','jpeg','gif','webp'].includes(kind)?
+      {type:'image',mimeType:'image/'+kind,data:Buffer.concat(preview).toString('base64')}:undefined;
+    verified=true;
+    return {status:args.expected_sha256?'verified':'downloaded',size,sha256,
+      imageContent,image_included:args.include_image?!!imageContent:undefined,
+      mime:/^[a-z0-9.+-]+\/[a-z0-9.+-]+$/.test(contentType)?contentType:undefined,saved_path:location};
+  }finally{
+    if(file){await file.close();if(!verified)await fs.unlink(location).catch(()=>{});}
+  }
+}
+async function uploadTool(ctx,args){
+  const d={...args.data};
+  const isFile=d.parent_type==='docx_file'||d.parent_type==='bitable_file';
+  if(d.parent_type==='docx_file')check(d.extra?.drive_route_token,'document_id_required_as_drive_route_token');
+  if(d.parent_type.startsWith('bitable_')){
+    check(!d.extra||d.extra.drive_route_token===d.parent_node,'wrong_base_route');
+    d.extra={drive_route_token:d.parent_node};
+  }
+  return withSource(d.file_path,!isFile,async s=>{
+    const view={...summary(s),parent_type:d.parent_type,parent_node:d.parent_node,extra:d.extra};
+    const legacyImage=s.image&&d.parent_type!=='docx_file'&&s.size<=direct;
+    const expected_hash=validatePlan(legacyImage&&!args.expected_hash?{dry_run:true}:args,view);
+    if(args.dry_run!==false)return {status:'preview',...view,expected_hash};
+    const file_token=await upload(ctx,d,s);
+    return {status:'uploaded_not_bound',...view,data:{file_token}};
+  });
+}
+async function attach(ctx,args){
+  const p=args.path,id=p.document_id;
+  const {mode,index,file_path,uploaded_file_token}=args.data;
+  return withSource(file_path,false,async s=>{
+    let rev=await revision(ctx,id);
+    const target=await block(ctx,p,rev);
+    const details=summary(s);
+    if(mode==='insert'){
+      check(!uploaded_file_token&&Number.isSafeInteger(index)&&index<=childIds(target).length,'insert_index_required');
+      const occupied=childIds(target)[index];
+      if(occupied){
+        const b=await block(ctx,{document_id:id,block_id:occupied},rev);
+        check(![23,33].includes(b.block_type),'inspect_existing_file_before_insert',{block_id:occupied,children:childIds(b)});
+      }
+    }else{
+      check(index===undefined&&target.block_type===23&&target.file&&!target.file.token,'file_block_must_be_empty');
+    }
+    const plan={path:p,mode,index,uploaded_file_token,...details,document_revision_id:rev};
+    const expected_hash=validatePlan(args,plan);
+    if(args.dry_run!==false)return {status:'preview',...plan,expected_hash};
+    let fileId=p.block_id;
+    if(mode==='insert'){
+      const key=ctx.progress.create_client_token=ctx.uuid();
+      const result=await ctx.request(blockUrl(p)+'/children'+query(rev,key),'POST',{index,children:[{block_type:23,file:{token:''}}]});
+      const wrapper=result.children?.[0];
+      check(wrapper?.block_type===33&&childIds(wrapper).length===1,'inspect_new_file_block');
+      ctx.progress.view_block_id=checkId(wrapper.block_id);
+      fileId=childIds(wrapper)[0];
+      rev=await revision(ctx,id);
+      check(childIds(await block(ctx,p,rev))[index]===wrapper.block_id,'view_position_mismatch');
+    }
+    ctx.progress.file_block_id=fileId;
+    const fp={document_id:id,block_id:fileId};
+    const empty=async()=>{
+      const b=await block(ctx,fp,rev);
+      check(b.block_type===23&&b.file&&!b.file.token&&(!ctx.progress.view_block_id||b.parent_id===ctx.progress.view_block_id),'file_block_must_be_empty');
+    };
+    await empty();
+    const data={parent_type:'docx_file',parent_node:fileId,extra:{drive_route_token:id}};
+    if(uploaded_file_token)await download(ctx,mediaPath(uploaded_file_token),{expected_sha256:s.sha256});
+    const token=uploaded_file_token||await upload(ctx,data,s);
+    ctx.progress.file_token=token;
+    check(await revision(ctx,id)===rev,'document_changed_before_bind');
+    await empty();
+    const key=ctx.progress.bind_client_token=ctx.uuid();
+    await ctx.request(blockUrl(fp)+query(rev,key),'PATCH',{replace_file:{token}});
+    const latest=await revision(ctx,id);
+    const saved=await block(ctx,fp,latest);
+    check(latest>rev&&saved.file?.token===token,'file_binding_mismatch');
+    const result=await download(ctx,mediaPath(token),{expected_sha256:s.sha256});
+    check(result.size===s.size,'file_size_mismatch');
+    return {status:'verified',file_block_id:fileId,view_block_id:saved.parent_id,file_token:token,document_revision_id:latest,...details};
+  });
+}
+function registerMedia({z,id,hash,guarded,tool}){
+  const file_path=z.string().min(1).max(4096).describe('明确获准的本机原件绝对路径。禁止目录、网络路径、配置文件和密钥。');
+  const file=z.strictObject({file_token:id});
+  const checks={expected_sha256:hash.optional(),save_local:z.boolean().default(false).describe('默认只回传大小和摘要，设 true 保存到本机企业 Downloads 专用目录。'),
+    include_image:z.boolean().default(false).describe('设 true 可直接在 MCP 返回不超过 4 MiB 的 PNG、JPEG、GIF、WebP。仅用于获准查看的图片。')};
+  const permission=z.strictObject({table_id:id,field_id:id,record_id:id}).optional();
+  tool('drive_v1_media_uploadAll','上传受支持的本地图片或文档附件。docx_file 用真实文件块和 extra.drive_route_token 文档 ID，bitable_file 用 app_token。文件上传传预览 expected_hash，超过 20 MiB 自动分片。上传后仍须绑定并回读。',
+    {data:z.strictObject({file_path,parent_type:z.enum(['docx_image','bitable_image','bitable_file','whiteboard','sheet_image','mindnote_image','docx_file']),parent_node:id,extra:z.strictObject({drive_route_token:id}).optional()}),...guarded},[scopes.attachments[0]],uploadTool);
+  tool('drive_v1_media_download','下载文档图片或附件并计算 SHA-256。高级权限表传 bitable 的表、字段和记录 ID。不得执行下载内容。',
+    {path:file,...checks,bitable:permission},[scopes.attachments[1]],(c,a)=>download(c,mediaPath(a.path.file_token,a.bitable),a),{localWrite:true});
+  tool('drive_v1_file_download','按普通云空间文件标识下载并校验。文档中的素材请用 media_download。',
+    {path:file,...checks},scopes.file_download,(c,a)=>download(c,'/open-apis/drive/v1/files/'+a.path.file_token+'/download',a),{localWrite:true});
+  tool('board_v1_whiteboard_downloadAsImage','获取飞书画板的实际缩略图并计算摘要。可保存本机，用于核对导图，不代表整页显示。',
+    {path:z.strictObject({whiteboard_id:id}),...checks},[scopes.board[0]],(c,a)=>download(c,'/open-apis/board/v1/whiteboards/'+a.path.whiteboard_id+'/download_as_image',a),{localWrite:true});
+  tool('docx_v1_documentFile_attach','新增原件时 mode=insert，block_id 指父块，index 为插入位置。接续用 mode=bind_empty，block_id 指已有空文件块，可传同目标已上传的 uploaded_file_token。先传回预览 expected_hash，完成上传、回绑、回读和字节比对，不覆盖已有原件。',
+    {path:z.strictObject({document_id:id,block_id:id}),...guarded,data:z.strictObject({mode:z.enum(['insert','bind_empty']),file_path,
+      index:z.number().int().min(0).optional(),uploaded_file_token:id.optional()})},[...scopes.document,...scopes.attachments],attach);
+}
+module.exports={registerMedia};
 ~~~
 <!-- /feishu-src -->
 
 ### board-guard.cjs
 
-<!-- feishu-src board-guard.cjs 12c78c90c04d6b00ec9f67f61a28cd5885943e831b008c628020f0c3c3af3b51 -->
+<!-- feishu-src board-guard.cjs aefcc0c92737cb2cf879a8f975c3b0c324d48cf57d17f2c8d8d7cc73ec59966a -->
 ~~~javascript
 'use strict';
 
@@ -1781,13 +2890,13 @@ async function withBoardLock(root, board, action) {
   }
 }
 
-function runBackup(location,bytes) {
+function runBackup(location,bytes,kind='board') {
   // 只通过子进程管道收发，备份与授权均使用当前操作系统用户独立的密钥。
   const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>
     /^(SYSTEMROOT|SYSTEMDRIVE|WINDIR|LOCALAPPDATA|APPDATA|USERPROFILE|USERNAME|HOMEDRIVE|HOMEPATH|PATH|PATHEXT|TEMP|TMP|COMSPEC|OS|HOME|USER|LANG|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|DISPLAY|WAYLAND_DISPLAY)$/i.test(k)));
   return new Promise((resolve,reject)=>{
     const child=execFile(process.env.FEISHU_KIT_PY, ['-E','-s','-X','utf8',path.join(__dirname,'vault.py'),
-      bytes?'board-save':'board-read',location], {env,windowsHide:true,timeout:15000,maxBuffer:bytes?8192:64*1024*1024,encoding:'buffer'}, (err,stdout)=>{
+      kind+(bytes?'-save':'-read'),location], {env,windowsHide:true,timeout:15000,maxBuffer:bytes?8192:64*1024*1024,encoding:'buffer'}, (err,stdout)=>{
       if(err) reject(new Error('backup I/O')); else resolve(stdout);
     });
     child.stdin.on('error',reject);
@@ -1933,7 +3042,7 @@ async function guardedOverwrite({root,board,nodes,expectedHash,clientToken,read,
   }
   return {...details,status:'verified',data};
 }
-module.exports = { BoardError, withBoardLock, inspectBoard, guardedOverwrite,
+module.exports = { BoardError, withBoardLock, inspectBoard, guardedOverwrite, runBackup,
   fingerprint,sorted,ensure,validateSnapshot,compareNodes,listBackups,loadBackup };
 ~~~
 <!-- /feishu-src -->
@@ -2132,7 +3241,7 @@ module.exports={prepareRebuild,compareRebuilt};
 
 ### selftest.py
 
-<!-- feishu-src selftest.py 40e079fea67e62fbed0768ec8a1ce4844b8e8b49293422aa1a7afb69a2364669 -->
+<!-- feishu-src selftest.py b037d50971effcfe7094da681df791ea5c6cee84c4699a9b26e991d800b64cde -->
 ~~~python
 """Mock tests only. No real credentials, system task registration or cloud requests."""
 import datetime as dt, sys, tempfile,os, json, secrets, time,contextlib,io,webbrowser,threading,builtins,getpass,socket
@@ -2216,7 +3325,7 @@ def main(td):
         except A.Stop as e:assert str(e)=='config_name_conflict' and f.read_bytes()==conflict
     if os.name=='nt':
         # New child gets the same temporary LOCALAPPDATA, an offline mock login, and only tools/list.
-        assert M.rpc(M.config(p))['tools']==34
+        assert M.rpc(M.config(p))['tools']==len(A.PROFILES[p]['expected'])
     print('OK: local callback, PKCE, state, encrypted record, rotation, catch-up, deduplication, TOML merge and conflict checks')
 def dual_test(td):
     """Two roles, one disposable test home. Never install a live task."""
@@ -2295,10 +3404,39 @@ def dual_test(td):
         assert tasks==['personal']
     print('OK: both by default, individual choices, cancellation, foreign choice, independent auth, storage, renewal, client selection and partial failure')
 
+def legacy_test(td):
+    root=Path(td);p='enterprise'
+    os.environ['CODEX_HOME']=str(root/'codex')
+    if os.name=='nt':os.environ['LOCALAPPDATA']=str(root/'local')
+    else:os.environ['HOME']=str(root)
+    assert A.base().resolve().is_relative_to(root.resolve())
+    cfg=A.PROFILES[p];old=cfg['baseline_scopes']
+    added=json.loads((A.HERE/'scopes-enterprise-delta.json').read_bytes())['scopes']['user']
+    assert cfg['scopes']==old+added and len(old)==22 and len(added)==14
+    def example():
+        return dict(access_token=secrets.token_hex(20),refresh_token=secrets.token_hex(20),
+                    expires_in=7200,refresh_token_expires_in=604800,scope=' '.join(old))
+    r=A.make_record(p,'cli_'+'legacy',secrets.token_hex(18),example());r['expires']=1;A.save(p,r)
+    with patch.object(A,'post',return_value=example()) as post:
+        r,action=A.active(p)
+        assert action=='renewed' and post.call_count==1 and A.missing(p,r)==sorted(added)
+    old_file=A.folder(p)/'grant.sealed';before=old_file.read_bytes()
+    try:M.main('verify',p,[]);raise AssertionError('partial consent accepted')
+    except A.Stop as exc:assert str(exc).startswith('scope_missing ')
+    if os.name=='nt':assert M.rpc(M.config(p))['tools']==len(cfg['expected'])
+    with contextlib.redirect_stdout(io.StringIO()) as out,patch.object(M,'task') as task,patch.object(M,'login') as login,patch.object(M,'rpc',return_value={}):
+        assert M.setup(['--accounts','enterprise'])==2
+        assert 'scope_upgrade_required' in out.getvalue()
+        assert not login.called and not any(call.args[1]=='install' for call in task.call_args_list)
+    assert old_file.read_bytes()==before and not M.config_path().exists()
+    assert not (A.base()/'state'/'personal').exists()
+    print('OK: legacy renewal and MCP startup, explicit scope delta, no implicit consent, registration or personal changes')
+
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Tests must run without -O')
     with tempfile.TemporaryDirectory(prefix='feishu-kit-test-') as d:main(d)
     with tempfile.TemporaryDirectory(prefix='feishu-dual-test-') as d:dual_test(d)
+    with tempfile.TemporaryDirectory(prefix='feishu-upgrade-test-') as d:legacy_test(d)
 ~~~
 <!-- /feishu-src -->
 
@@ -2631,6 +3769,277 @@ if(require.main===module) {
     assert.match(plan.inspect({nodes:[]}),/^[0-9a-f]{64}$/);
   });
 }
+~~~
+<!-- /feishu-src -->
+
+### test-migration.cjs
+
+<!-- feishu-src test-migration.cjs c154bb2fca67ac8a0bb64075d1a062d821d5e44fe8cf26d5ced7e3cfa4dc24a3 -->
+~~~javascript
+'use strict';
+// Real MCP transport and schemas, disposable state, no requests to external services.
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {createHash}=require('node:crypto');
+const fromCli=require('node:module').createRequire(fs.realpathSync(path.join(__dirname,'node_modules/@larksuiteoapi/lark-mcp/dist/cli.js')));
+const {McpServer}=fromCli('@modelcontextprotocol/sdk/server/mcp.js');
+const {Client}=fromCli('@modelcontextprotocol/sdk/client/index.js');
+const {InMemoryTransport}=fromCli('@modelcontextprotocol/sdk/inMemory.js');
+const {registerMigrationTools}=require('./migration-tools.cjs');
+const {enterprise,personal}=require('./profiles.json');
+const calc=data=>createHash('sha256').update(data).digest('hex');
+const names={report:'migration_v1_capabilities',base:'docx_v1_documentBitable_ensure',table:'docx_v1_documentTable_create',
+  del:'docx_v1_documentBlockChildren_batchDelete',backup:'docx_v1_document_snapshot',upload:'drive_v1_media_uploadAll',
+  file:'docx_v1_documentFile_attach',down:'drive_v1_media_download',drive:'drive_v1_file_download',
+  image:'board_v1_whiteboard_downloadAsImage',move:'wiki_v2_spaceNode_move'};
+const p={document_id:'paper',block_id:'paper'};
+const good=data=>Response.json({code:0,data});
+const fail=()=>Response.json({code:99991679,msg:'do-not-forward'},{status:403,headers:{'x-tt-logid':'case1'}});
+async function fixture(t){
+  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'feishu-migration-'));
+  const server=new McpServer({name:'mock',version:'1'}),client=new Client({name:'test',version:'1'});
+  t.after(async()=>{
+    await client.close();await server.close();
+    assert.equal(path.dirname(fs.realpathSync(dir)),fs.realpathSync(os.tmpdir()));
+    assert.ok(path.basename(dir).startsWith('feishu-migration-'));
+    fs.rmSync(dir,{recursive:true,force:true});
+  });
+  const root={block_id:'paper',block_type:1,children:['old','keep']};
+  const blocks=[root,{block_id:'old',parent_id:'paper',block_type:14,code:{elements:[{text_run:{content:'archived row'}}]}},
+    {block_id:'keep',parent_id:'paper',block_type:2,text:{elements:[{text_run:{content:'preserve'}}]}}];
+  const state={dir,rev:8,root,blocks,writes:[],requests:[],grants:enterprise.scopes,net:()=>undefined};
+  const lookup=id=>blocks.find(b=>b.block_id===id);
+  const fetchImpl=async(url,req)=>{
+    const {pathname,origin,searchParams:q}=new URL(url);
+    assert.equal(origin,'https://open.feishu.cn');assert.equal(req.redirect,'error');
+    const route=pathname.replace(/^\/open-apis/,'');
+    const data=req.body instanceof FormData?req.body:req.body&&JSON.parse(req.body);
+    const call={route,q,data,method:req.method};
+    state.requests.push(call);
+    if(req.method!=='GET')state.writes.push(call);
+    const special=await state.net(call);if(special)return special;
+    if(route==='/docx/v1/documents/paper')return good({document:{document_id:'paper',revision_id:state.rev}});
+    if(route.startsWith('/docx/')){
+      assert.equal(q.get('document_revision_id'),String(state.rev));
+      if(req.method!=='GET')assert.match(q.get('client_token'),/^[a-f0-9-]{36}$/);
+      const [,id,suffix]=/^\/docx\/v1\/documents\/paper\/blocks(?:\/([^/]+)(.*))?$/.exec(route);
+      if(req.method==='GET'){
+        if(id&&!suffix)return good({block:lookup(id)});
+        const items=id?lookup(id).children.map(lookup):blocks;
+        return q.has('page_token')?good({items:items.slice(1),has_more:false}):
+          good({items:items.slice(0,1),has_more:items.length>1,page_token:'page two/+'});
+      }
+      if(req.method==='DELETE'&&id==='paper'&&suffix==='/children/batch_delete'){
+        root.children.splice(data.start_index,data.end_index-data.start_index);
+        return good({document_revision_id:++state.rev});
+      }
+      if(req.method==='POST'&&id==='paper'&&suffix==='/children'){
+        const input=data.children[0];let n;
+        if(input.block_type===18){
+          assert.deepEqual(input,{block_type:18,bitable:{view_type:1}});
+          n={block_id:'embedded',block_type:18,bitable:{token:'appX_tblX',view_type:1}};
+        }else{
+          assert.deepEqual(input,{block_type:23,file:{token:''}});
+          n={block_id:'view',block_type:33,children:['actualFile']};
+          blocks.push({block_id:'actualFile',parent_id:'view',block_type:23,file:{}});
+        }
+        blocks.push(n);root.children.splice(data.index,0,n.block_id);
+        return good({children:[n],document_revision_id:++state.rev});
+      }
+      if(req.method==='PATCH'&&id==='actualFile'){
+        lookup(id).file.token=data.replace_file.token;return good({document_revision_id:++state.rev});
+      }
+      if(req.method==='POST'&&id==='paper'&&suffix==='/descendant'){
+        assert.equal(data.descendants[0].block_type,31);
+        const prefix='new'+state.rev+'_';
+        const refs=data.descendants.map(b=>({temporary_block_id:b.block_id,block_id:prefix+b.block_id}));
+        const added=structuredClone(data.descendants);
+        for(const b of added){b.block_id=prefix+b.block_id;b.children=b.children.map(x=>prefix+x);}
+        added[0].table.cells=added[0].children;
+        if(state.alter)added[2].text.elements[0].text_run.content='wrong';
+        blocks.push(...added);root.children.splice(data.index,0,added[0].block_id);
+        return good({block_id_relations:refs,document_revision_id:++state.rev});
+      }
+    }
+    if(route==='/bitable/v1/apps/appX/tables')return good({items:[{table_id:'tblX'}],has_more:false});
+    if(route==='/drive/v1/medias/upload_all'){
+      state.bytes=Buffer.from(await data.get('file').arrayBuffer());return good({file_token:'asset'});
+    }
+    if(route==='/drive/v1/medias/asset/download')return new Response(state.bytes);
+    throw Error('unexpected request');
+  };
+  registerMigrationTools(server,{stateDir:dir,fromCli,grant:async()=>state.grants,token:async()=>({token:'ephemeral',scopes:state.after??state.grants}),fetchImpl});
+  const [a,b]=InMemoryTransport.createLinkedPair();await Promise.all([server.connect(a),client.connect(b)]);
+  const call=async(name,args={},error=false)=>{
+    const result=await client.callTool({name:names[name],arguments:{useUAT:true,...args}});
+    assert.equal(!!result.isError,error,result.content[0].text.slice(0,300));
+    assert.ok(!JSON.stringify(result).includes('do-not-forward'));
+    try{return JSON.parse(result.content[0].text);}catch{if(error)return {};throw Error('invalid test result');}
+  };
+  const submit=async(name,args,extra={},error=false)=>{
+    const n=state.writes.length;const pre=await call(name,args);assert.equal(pre.dry_run,true);
+    assert.equal(state.writes.length,n);assert.ok(pre.expected_hash);
+    return call(name,{...args,dry_run:false,expected_hash:pre.expected_hash,...extra},error);
+  };
+  return Object.assign(state,{client,call,submit,lookup,local:(name,bytes)=>{const f=path.join(dir,name);fs.writeFileSync(f,bytes);return f;}});
+}
+test('工具注册、授权差异、旧授权可诊断且不外发，企业权限不进入个人版',async t=>{
+  const s=await fixture(t);
+  assert.deepEqual((await s.client.listTools()).tools.map(t=>t.name).sort(),Object.values(names).sort());
+  assert.equal(enterprise.expected.length,60);assert.equal(personal.expected.length,19);
+  assert.deepEqual(enterprise.scopes,require('./scopes-enterprise.json').scopes.user);
+  assert.deepEqual(enterprise.scopes.slice(22),require('./scopes-enterprise-delta.json').scopes.user);
+  assert.equal(personal.scopes.length,6);
+  assert.ok(!personal.expected.some(n=>Object.values(names).includes(n)));
+  s.grants=enterprise.baseline_scopes;
+  const d=await s.call('report');assert.equal(d.missing_scopes.length,14);
+  assert.deepEqual(d.missing_by_operation.new_app,['base:app:create']);
+  assert.deepEqual(d.missing_by_operation.remove_blocks,['docx:document']);
+  assert.deepEqual((await s.call('down',{path:{file_token:'asset'}},true)).missing_scopes,['docs:document.media:download']);
+  await s.call('report',{useUAT:false},true);
+  s.after=s.grants;s.grants=enterprise.scopes;
+  await s.call('down',{path:{file_token:'asset'}},true);
+  assert.equal(s.requests.length,0);
+});
+test('内嵌表先创建再回读，分页复用，多个候选拒绝猜测',async t=>{
+  const s=await fixture(t);
+  const r=await s.submit('base',{path:p,index:1});
+  assert.equal(r.app_token,'appX');assert.equal(r.table_id,'tblX');assert.equal(r.status,'verified');
+  assert.equal((await s.call('base',{path:p,dry_run:false})).status,'reused');
+  s.blocks.push({...s.lookup('embedded'),block_id:'another'});s.root.children.push('another');
+  assert.equal((await s.call('base',{path:p},true)).error,'select_existing_block');
+  assert.equal((await s.call('base',{path:p,existing_block_id:'embedded'})).status,'reused');assert.equal(s.writes.length,1);
+});
+test('原生表格按单元格及链接回读，保留旧代码，错值拦截',async t=>{
+  const s=await fixture(t);const args={path:p,data:{index:0,rows:[['名称','值'],[{text:'步骤',link:'https://example.org/page#row'},'0.025']]}};
+  const r=await s.submit('table',args);assert.equal(r.cells,4);assert.equal(r.source_removed,false);
+  assert.ok(s.root.children.includes('old'));assert.equal(s.writes[0].data.descendants[1].block_type,32);
+  s.alter=true;const bad=await s.submit('table',args,{},true);assert.deepEqual(bad.failed_cells,[[0,0]]);
+  await s.call('table',{path:p,data:{index:0,rows:[['x'],['x','y']]}},true);
+  assert.equal(s.writes.length,2);
+});
+const remove={path:p,data:{start_index:0,end_index:1}};
+const confirmed={expected_block_ids:['old'],confirm_delete:true,backup_verified:true};
+test('删除需要确认、备份与相同版本，区间和协作变更均检查',async t=>{
+  const s=await fixture(t);const preview=await s.call('del',remove);assert.deepEqual(preview.block_ids,['old']);
+  await s.submit('del',remove,{...confirmed,backup_verified:false},true);
+  await s.submit('del',remove,{...confirmed,expected_block_ids:['keep']},true);
+  s.rev++;await s.call('del',{...remove,dry_run:false,expected_hash:preview.expected_hash,...confirmed},true);
+  await s.call('del',{path:p,data:{start_index:1,end_index:1}},true);
+  assert.equal(s.writes.length,0);
+});
+test('加密快照读回、半开区间删除、分页查看与拒绝损坏快照',async t=>{
+  const s=await fixture(t);const r=await s.submit('del',remove,confirmed);
+  assert.equal(r.status,'verified');assert.deepEqual(s.root.children,['keep']);
+  assert.equal(s.writes[0].q.get('document_revision_id'),'8');assert.equal(s.writes[0].method,'DELETE');
+  const a={path:{document_id:'paper'},backup_id:r.snapshot.backup_id,offset:1,count:1};
+  const current=await s.call('backup',a);assert.equal(current.items[0].block_id,'old');assert.equal(current.sha256,r.snapshot.sha256);
+  const dir=path.join(s.dir,'DocBackups'),file=path.join(dir,fs.readdirSync(dir)[0]);
+  assert.ok(!fs.readFileSync(file).includes('archived row'));fs.writeFileSync(file,'corrupt');
+  await s.call('backup',a,true);await s.call('backup',{...a,path:{document_id:'other'}},true);
+});
+test('分页中断、授权错误和写请求断线都不得记作成功或重发',async t=>{
+  const s=await fixture(t);
+  s.net=({route})=>route.endsWith('/blocks')?good({items:[s.root],has_more:true}):undefined;
+  await s.submit('del',remove,confirmed,true);assert.equal(s.writes.length,0);
+  s.net=()=>fail();const r=await s.call('base',{path:p},true);assert.equal(r.code,99991679);assert.equal(r.log_id,'case1');
+  s.net=({method})=>{if(method==='POST')throw Error('do-not-forward');};
+  const d=await s.submit('base',{path:p},{},true);assert.equal(d.error,'submission_unconfirmed');assert.equal(s.writes.length,1);
+});
+test('HTML 原件创建视图，使用内层文件块上传和回绑，下载校验相同字节',async t=>{
+  const s=await fixture(t);const body='<html><body>内容</body></html>';
+  const file_path=s.local('原件 1.html',body);
+  const r=await s.submit('file',{path:p,data:{mode:'insert',file_path,index:2}});
+  assert.equal(r.status,'verified');assert.equal(r.sha256,calc(body));
+  assert.equal(r.file_block_id,'actualFile');assert.equal(r.view_block_id,'view');
+  const form=s.writes[1].data;assert.equal(form.get('parent_type'),'docx_file');assert.equal(form.get('parent_node'),'actualFile');
+  assert.equal(JSON.parse(form.get('extra')).drive_route_token,'paper');assert.equal(form.get('file_name'),'原件 1.html');
+  assert.equal(s.writes[2].data.replace_file.token,'asset');assert.equal(s.writes[2].method,'PATCH');
+  await s.call('file',{path:p,data:{mode:'insert',file_path,index:2}},true);
+  await s.call('file',{path:{...p,block_id:'actualFile'},data:{mode:'bind_empty',file_path}},true);
+  assert.equal(s.writes.length,3);
+});
+test('PDF 绑定前版本变化，回传空块和素材标识，接续不重传',async t=>{
+  const s=await fixture(t);const file_path=s.local('slides.pdf','%PDF-1.7 test');
+  s.net=({route})=>{if(route.endsWith('upload_all'))s.rev++;};
+  const fail=await s.submit('file',{path:p,data:{mode:'insert',file_path,index:2}},{},true);
+  assert.equal(fail.progress.file_block_id,'actualFile');assert.equal(fail.progress.file_token,'asset');
+  assert.equal(fail.error,'document_changed_before_bind');assert.equal(s.writes.length,2);
+  s.net=()=>undefined;
+  const r=await s.submit('file',{path:{...p,block_id:'actualFile'},data:{mode:'bind_empty',file_path,uploaded_file_token:'asset'}});
+  assert.equal(r.status,'verified');assert.equal(s.writes.length,3);
+});
+test('多维表格附件的高级权限参数、字节差异、临时文件清理和其他二进制接口',async t=>{
+  const s=await fixture(t);s.bytes=Buffer.from('sample');
+  const params={path:{file_token:'asset'},bitable:{table_id:'tblX',field_id:'field',record_id:'row'},save_local:true};
+  await s.call('down',{...params,expected_sha256:'0'.repeat(64)},true);
+  assert.equal(fs.readdirSync(path.join(s.dir,'Downloads')).length,0);
+  const r=await s.call('down',{...params,expected_sha256:calc(s.bytes)});
+  assert.equal(r.status,'verified');assert.deepEqual(fs.readFileSync(r.saved_path),s.bytes);
+  assert.deepEqual(JSON.parse(s.requests[0].q.get('extra')),{bitablePerm:{tableId:'tblX',attachments:{field:{row:['asset']}}}});
+  s.net=()=>new Response(s.bytes,{status:206});await s.call('down',params,true);
+  s.net=()=>new Response(s.bytes);await s.call('image',{path:{whiteboard_id:'diagram'}});
+  assert.equal(s.requests.at(-1).route,'/board/v1/whiteboards/diagram/download_as_image');
+  const png=Buffer.from('89504e470d0a1a0a','hex');s.net=()=>new Response(png);
+  const response=await s.client.callTool({name:names.image,arguments:{path:{whiteboard_id:'diagram'},include_image:true}});
+  assert.equal(response.content[1].type,'image');assert.equal(response.content[1].data,png.toString('base64'));
+  await s.call('drive',{path:{file_token:'plain'}});assert.equal(s.requests.at(-1).route,'/drive/v1/files/plain/download');
+  assert.equal(s.writes.length,0);
+});
+test('旧版图片上传兼容，文件不冒充图片，预览后改动与非法路径被拒绝',async t=>{
+  const s=await fixture(t);const picture=Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),Buffer.alloc(12)]);
+  const file_path=s.local('pic.png',picture);
+  const data={file_path,parent_type:'docx_image',parent_node:'image'};
+  assert.equal((await s.call('upload',{data,dry_run:false})).data.file_token,'asset');
+  const doc=s.local('demo.pdf','%PDF-1.7');
+  await s.call('upload',{data:{...data,file_path:doc}},true);
+  const other={...data,file_path:doc,parent_type:'bitable_file',parent_node:'appX'};
+  const r=await s.call('upload',{data:other});fs.appendFileSync(doc,'change');
+  await s.call('upload',{data:other,expected_hash:r.expected_hash,dry_run:false},true);
+  for(const name of ['https://example.org/source.pdf','../note.txt',s.local('bad.pdf','not a pdf'),s.local('settings.ini',''),s.local('secrets.txt','')])
+    await s.call('upload',{data:{...other,file_path:name}},true);
+  assert.equal(s.writes.length,1);
+});
+test('超过 20 MiB 自动分片，按服务端策略校验分片数量和最后一片，失败不重复提交',async t=>{
+  const s=await fixture(t);const size=20*1024*1024+27;const file_path=s.local('movie.mp4',Buffer.alloc(size,1));
+  const data={parent_type:'bitable_file',parent_node:'appX',file_path};
+  const parts=[];let reject=false;
+  s.net=({route,data})=>{
+    if(route.endsWith('upload_prepare')){
+      assert.equal(data.size,size);assert.equal(data.parent_type,'bitable_file');assert.equal(JSON.parse(data.extra).drive_route_token,'appX');
+      return good({upload_id:'batch',block_num:6,block_size:4194304});
+    }
+    if(route.endsWith('upload_part')){
+      if(reject)return fail();
+      assert.equal(data.get('upload_id'),'batch');assert.equal(+data.get('seq'),parts.length);
+      assert.equal(+data.get('size'),data.get('file').size);parts.push(+data.get('size'));return good({});
+    }
+    if(route.endsWith('upload_finish')){assert.deepEqual(data,{upload_id:'batch',block_num:6});return good({file_token:'asset'});}
+  };
+  const out=await s.submit('upload',{data});assert.equal(out.data.file_token,'asset');assert.equal(out.transfer,'chunked');
+  assert.equal(parts.reduce((x,y)=>x+y),size);assert.equal(parts.at(-1),27);
+  reject=true;await s.submit('upload',{data},{},true);assert.equal(s.writes.length,10);assert.ok(s.writes.at(-1).route.endsWith('upload_part'));
+});
+test('知识库归档检查树、跨空间确认与移动后父节点，禁止移动到自己的下级',async t=>{
+  const s=await fixture(t);
+  const node=(name,space,child,parent)=>({node_token:name,space_id:space,has_child:child,parent_node_token:parent,obj_token:'doc'+name,obj_type:'docx',title:name});
+  const nodes={a:node('a','1',true,'base'),b:node('b','2',false,'library'),c:node('c','1',false,'a')};
+  s.net=({route,q,data})=>{
+    if(route.endsWith('get_node'))return good({node:nodes[q.get('token')]});
+    if(route.endsWith('/nodes'))return good({items:[nodes.c],has_more:false});
+    if(route==='/wiki/v2/spaces/1/nodes/a/move'){
+      assert.equal(data.target_parent_token,'b');nodes.a.parent_node_token='b';nodes.a.space_id=nodes.c.space_id='2';return good({node:nodes.a});
+    }
+  };
+  const common={path:{space_id:'1',node_token:'a'},data:{target_space_id:'2',target_parent_token:'b'}};
+  const flags={confirm_move:true,backup_verified:true,confirm_subtree:true,confirm_cross_space:true};
+  await s.call('move',{...common,data:{target_parent_token:'c',target_space_id:'1'}},true);
+  await s.submit('move',common,{...flags,confirm_subtree:false},true);await s.submit('move',common,{...flags,confirm_cross_space:false},true);
+  assert.equal(s.writes.length,0);
+  const r=await s.submit('move',common,flags);assert.equal(r.moved_count,2);assert.equal(r.node.parent_node_token,'b');
+  assert.equal(s.writes.length,1);
+});
 ~~~
 <!-- /feishu-src -->
 
